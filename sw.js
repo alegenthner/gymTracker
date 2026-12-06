@@ -1,6 +1,8 @@
 /* Offline cache. Bump CACHE when you change files. */
-const CACHE = "gymlog-v19";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./catalog.json", "./workouts.json"];
+const CACHE = "gymlog-v23";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./catalog.json",
+                "./workouts.json", "./workouts-NTHL.json",
+                "./routine_GNTH.json", "./routine_NTHL.json"];
 
 /* Optional extras: cached when present, ignored when not. body.svg is the
    hand-editable muscle map - rename body_draft.svg to body.svg to switch it on. */

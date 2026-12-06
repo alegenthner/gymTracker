@@ -1,0 +1,42 @@
+{
+ "user": "NTHL",
+ "athlete": "Nathália",
+ "generated": "2026-12-06T00:00:00.000Z",
+ "templates": [
+  {
+   "key": "A",
+   "label": "A — Workout A",
+   "cardio": "Treadmill",
+   "exercises": [],
+   "label_pt": "A — Treino A"
+  },
+  {
+   "key": "B",
+   "label": "B — Workout B",
+   "cardio": "Treadmill",
+   "exercises": [],
+   "label_pt": "B — Treino B"
+  },
+  {
+   "key": "C",
+   "label": "C — Workout C",
+   "cardio": "Treadmill",
+   "exercises": [],
+   "label_pt": "C — Treino C"
+  },
+  {
+   "key": "D",
+   "label": "D — Workout D",
+   "cardio": "Treadmill",
+   "exercises": [],
+   "label_pt": "D — Treino D"
+  },
+  {
+   "key": "U",
+   "label": "U — Unique (one-off)",
+   "cardio": "Treadmill",
+   "exercises": [],
+   "label_pt": "U — Avulso (fora da rotação)"
+  }
+ ]
+}

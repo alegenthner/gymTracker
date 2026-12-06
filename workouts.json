@@ -1,6 +1,6 @@
 {
  "athlete": "Alex",
- "generated": "2026-11-23T22:21:02.482Z",
+ "generated": "2026-12-05T14:30:27.961Z",
  "unit": "kg",
  "split": "A / B / C / D + U",
  "sessions": [
@@ -8112,6 +8112,1182 @@
     }
    ],
    "session_sec": 3190
+  },
+  {
+   "session_seq": 45,
+   "workout_type": "C",
+   "date": "2026-11-27",
+   "date_estimated": false,
+   "validated": true,
+   "week_start": "2026-11-23",
+   "day_of_week": "Fri",
+   "logged_at": "2026-11-27T22:02:56.161Z",
+   "cardio": {
+    "machine": "Treadmill",
+    "time_mmss": "5:04",
+    "time_sec": 304,
+    "distance_km": 0.44,
+    "incline_pct": 7.5,
+    "raw": ""
+   },
+   "exercises": [
+    {
+     "en": "Forward Lunge",
+     "raw": "Forward Lunge",
+     "area": "Legs",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 10,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 11,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 12,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Nordic Hamstring Curl",
+     "raw": "(?) Nordic",
+     "area": "Legs",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 13,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 11,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Dumbbell Sumo Squat",
+     "raw": "Dumbbell Sumo Squat",
+     "area": "Legs",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 24,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "24",
+       "reps": 16,
+       "note": null
+      },
+      {
+       "weight_kg": 24,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "24",
+       "reps": 16,
+       "note": null
+      },
+      {
+       "weight_kg": 24,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "24",
+       "reps": 17,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Calf Raise",
+     "raw": "Calf rises",
+     "area": "Legs",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 70,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "70",
+       "reps": 18,
+       "note": null
+      },
+      {
+       "weight_kg": 70,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "70",
+       "reps": 18,
+       "note": null
+      },
+      {
+       "weight_kg": 70,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "70",
+       "reps": 19,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Bodyweight Assisted Sissy Squat",
+     "raw": "Bodyweight Assisted Sissy Squat",
+     "area": "Legs",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 13,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 14,
+       "note": null
+      }
+     ]
+    }
+   ],
+   "session_sec": 4137
+  },
+  {
+   "session_seq": 46,
+   "workout_type": "D",
+   "date": "2026-11-28",
+   "date_estimated": false,
+   "validated": true,
+   "week_start": "2026-11-23",
+   "day_of_week": "Sat",
+   "logged_at": "2026-11-28T12:04:43.157Z",
+   "cardio": {
+    "machine": "Treadmill",
+    "time_mmss": "5:02",
+    "time_sec": 302,
+    "distance_km": 0.44,
+    "incline_pct": 7.5,
+    "raw": ""
+   },
+   "exercises": [
+    {
+     "en": "Cable High Single-Arm Rear Delt Fly",
+     "raw": "Cable High Single Arm Rear Delt Fly",
+     "area": "Shoulders",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 7,
+       "load_type": "one_side",
+       "left": 7,
+       "right": null,
+       "weight_raw": "7||-",
+       "reps": 4,
+       "note": null
+      },
+      {
+       "weight_kg": 7,
+       "load_type": "one_side",
+       "left": 7,
+       "right": null,
+       "weight_raw": "7||-",
+       "reps": 9,
+       "note": null
+      },
+      {
+       "weight_kg": 7,
+       "load_type": "one_side",
+       "left": 7,
+       "right": null,
+       "weight_raw": "7||-",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": 7,
+       "load_type": "one_side",
+       "left": 7,
+       "right": null,
+       "weight_raw": "7||-",
+       "reps": 12,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Cable Lateral Raise",
+     "raw": "Cable Lateral Raises",
+     "area": "Shoulders",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 4,
+       "load_type": "one_side",
+       "left": 4,
+       "right": null,
+       "weight_raw": "4||-",
+       "reps": 9,
+       "note": null
+      },
+      {
+       "weight_kg": 4,
+       "load_type": "one_side",
+       "left": 4,
+       "right": null,
+       "weight_raw": "4||-",
+       "reps": 11,
+       "note": null
+      },
+      {
+       "weight_kg": 4,
+       "load_type": "one_side",
+       "left": 4,
+       "right": null,
+       "weight_raw": "4||-",
+       "reps": 10,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Dumbbell Seated Overhead Press",
+     "raw": "Dumbbell seated overhead press",
+     "area": "Shoulders",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 16,
+       "load_type": "per_side",
+       "left": 16,
+       "right": 16,
+       "weight_raw": "16||16",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": 16,
+       "load_type": "per_side",
+       "left": 16,
+       "right": 16,
+       "weight_raw": "16||16",
+       "reps": 13,
+       "note": null
+      },
+      {
+       "weight_kg": 16,
+       "load_type": "per_side",
+       "left": 16,
+       "right": 16,
+       "weight_raw": "16||16",
+       "reps": 12,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Decline Bench Leg Raise (lower abs)",
+     "raw": "Abdominal inferior banco Declinado",
+     "area": "Abs",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 14,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 10,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Cable Pallof Press",
+     "raw": "Cable Pallof Press",
+     "area": "Abs",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 17.6,
+       "load_type": "one_side",
+       "left": 17.6,
+       "right": null,
+       "weight_raw": "17.6||-",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": 17.6,
+       "load_type": "one_side",
+       "left": 17.6,
+       "right": null,
+       "weight_raw": "17.6||-",
+       "reps": 12,
+       "note": null
+      }
+     ]
+    }
+   ],
+   "session_sec": 4516
+  },
+  {
+   "session_seq": 47,
+   "workout_type": "A",
+   "date": "2026-12-01",
+   "date_estimated": false,
+   "validated": true,
+   "week_start": "2026-11-30",
+   "day_of_week": "Tue",
+   "logged_at": "2026-12-01T22:12:43.838Z",
+   "cardio": {
+    "machine": "Treadmill",
+    "time_mmss": "5:02",
+    "time_sec": 302,
+    "distance_km": 0.44,
+    "incline_pct": 7.5,
+    "raw": ""
+   },
+   "exercises": [
+    {
+     "en": "Dumbbell Bench Press",
+     "raw": "Dumbbell Bench Press",
+     "area": "Chest",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 22,
+       "load_type": "per_side",
+       "left": 22,
+       "right": 22,
+       "weight_raw": "22||22",
+       "reps": 14,
+       "note": null
+      },
+      {
+       "weight_kg": 22,
+       "load_type": "per_side",
+       "left": 22,
+       "right": 22,
+       "weight_raw": "22||22",
+       "reps": 13,
+       "note": null
+      },
+      {
+       "weight_kg": 22,
+       "load_type": "per_side",
+       "left": 22,
+       "right": 22,
+       "weight_raw": "22||22",
+       "reps": 12,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Dumbbell Incline Bench Press",
+     "raw": "Dumbbell Inclined Bench Press",
+     "area": "Chest",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 20,
+       "load_type": "per_side",
+       "left": 20,
+       "right": 20,
+       "weight_raw": "20||20",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": 20,
+       "load_type": "per_side",
+       "left": 20,
+       "right": 20,
+       "weight_raw": "20||20",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": 20,
+       "load_type": "per_side",
+       "left": 20,
+       "right": 20,
+       "weight_raw": "20||20",
+       "reps": 11,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Dumbbell Internally Rotated Incline Chest Fly",
+     "raw": "Dumbbell Internally Rotated Inclined Chest Fly",
+     "area": "Chest",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 10,
+       "load_type": "per_side",
+       "left": 10,
+       "right": 10,
+       "weight_raw": "10||10",
+       "reps": 14,
+       "note": null
+      },
+      {
+       "weight_kg": 11,
+       "load_type": "per_side",
+       "left": 11,
+       "right": 11,
+       "weight_raw": "11||11",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": 11,
+       "load_type": "per_side",
+       "left": 11,
+       "right": 11,
+       "weight_raw": "11||11",
+       "reps": 12,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Barbell Close-Grip Bench Press",
+     "raw": "Barbell Close Grip Bench Press",
+     "area": "Triceps",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 26,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "26",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": 26,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "26",
+       "reps": 8,
+       "note": null
+      },
+      {
+       "weight_kg": 26,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "26",
+       "reps": 12,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Cable Rope Triceps Extension (high pulley)",
+     "raw": "Triceps alto corda",
+     "area": "Triceps",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 24.4,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "24.4",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": 24.4,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "24.4",
+       "reps": 10,
+       "note": null
+      },
+      {
+       "weight_kg": 24.4,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "24.4",
+       "reps": 8,
+       "note": null
+      }
+     ]
+    }
+   ],
+   "session_sec": 4128
+  },
+  {
+   "session_seq": 48,
+   "workout_type": "B",
+   "date": "2026-12-02",
+   "date_estimated": false,
+   "validated": true,
+   "week_start": "2026-11-30",
+   "day_of_week": "Wed",
+   "logged_at": "2026-12-02T10:57:51.748Z",
+   "cardio": {
+    "machine": "Treadmill",
+    "time_mmss": "5:08",
+    "time_sec": 308,
+    "distance_km": null,
+    "incline_pct": 7.5,
+    "raw": ""
+   },
+   "exercises": [
+    {
+     "en": "Dumbbell Unilateral Row",
+     "raw": "Dumbbell Row Unilateral",
+     "area": "Back",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 28,
+       "load_type": "one_side",
+       "left": 28,
+       "right": null,
+       "weight_raw": "28||-",
+       "reps": 13,
+       "note": null
+      },
+      {
+       "weight_kg": 28,
+       "load_type": "one_side",
+       "left": 28,
+       "right": null,
+       "weight_raw": "28||-",
+       "reps": 11,
+       "note": null
+      },
+      {
+       "weight_kg": 28,
+       "load_type": "one_side",
+       "left": 28,
+       "right": null,
+       "weight_raw": "28||-",
+       "reps": 13,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Cable Rear Delt Row",
+     "raw": "Cable Rear Delt Row",
+     "area": "Shoulders",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 51.6,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "51.6",
+       "reps": 10,
+       "note": null
+      },
+      {
+       "weight_kg": 51.6,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "51.6",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": 51.6,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "51.6",
+       "reps": 11,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Dumbbell Alternating Curl with Isometric Hold",
+     "raw": "Dumbbell Isometric Hold 90 degree Biceps Curl",
+     "area": "Biceps",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 10,
+       "load_type": "per_side",
+       "left": 10,
+       "right": 10,
+       "weight_raw": "10||10",
+       "reps": 11,
+       "note": null
+      },
+      {
+       "weight_kg": 10,
+       "load_type": "per_side",
+       "left": 10,
+       "right": 10,
+       "weight_raw": "10||10",
+       "reps": 9,
+       "note": null
+      },
+      {
+       "weight_kg": 10,
+       "load_type": "per_side",
+       "left": 10,
+       "right": 10,
+       "weight_raw": "10||10",
+       "reps": 7,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Cable Single-Arm Bayesian Curl",
+     "raw": "Cable Single Arm Bayesian Curl",
+     "area": "Biceps",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 10.8,
+       "load_type": "one_side",
+       "left": 10.8,
+       "right": null,
+       "weight_raw": "10.8||-",
+       "reps": 8,
+       "note": null
+      },
+      {
+       "weight_kg": 10.8,
+       "load_type": "one_side",
+       "left": 10.8,
+       "right": null,
+       "weight_raw": "10.8||-",
+       "reps": 8,
+       "note": null
+      },
+      {
+       "weight_kg": 10.8,
+       "load_type": "one_side",
+       "left": 10.8,
+       "right": null,
+       "weight_raw": "10.8||-",
+       "reps": 8,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Barbell Pullover",
+     "raw": "Barbell Pullover",
+     "area": "Back",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 14,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "14",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": 14,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "14",
+       "reps": 14,
+       "note": null
+      },
+      {
+       "weight_kg": 14,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "14",
+       "reps": 13,
+       "note": null
+      }
+     ]
+    }
+   ],
+   "session_sec": 4168
+  },
+  {
+   "session_seq": 49,
+   "workout_type": "C",
+   "date": "2026-12-04",
+   "date_estimated": false,
+   "validated": true,
+   "week_start": "2026-11-30",
+   "day_of_week": "Fri",
+   "logged_at": "2026-12-04T10:58:38.881Z",
+   "cardio": {
+    "machine": "Treadmill",
+    "time_mmss": "5:02",
+    "time_sec": 302,
+    "distance_km": 0.44,
+    "incline_pct": 7.5,
+    "raw": ""
+   },
+   "exercises": [
+    {
+     "en": "Forward Lunge",
+     "raw": "Forward Lunge",
+     "area": "Legs",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 10,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 12,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Nordic Hamstring Curl",
+     "raw": "(?) Nordic",
+     "area": "Legs",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 13,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 13,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 12,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Dumbbell Sumo Squat",
+     "raw": "Dumbbell Sumo Squat",
+     "area": "Legs",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 26,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "26",
+       "reps": 14,
+       "note": null
+      },
+      {
+       "weight_kg": 26,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "26",
+       "reps": 15,
+       "note": null
+      },
+      {
+       "weight_kg": 26,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "26",
+       "reps": 16,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Calf Raise",
+     "raw": "Calf rises",
+     "area": "Legs",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 70,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "70",
+       "reps": 20,
+       "note": null
+      },
+      {
+       "weight_kg": 70,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "70",
+       "reps": 20,
+       "note": null
+      },
+      {
+       "weight_kg": 70,
+       "load_type": "total",
+       "left": null,
+       "right": null,
+       "weight_raw": "70",
+       "reps": 18,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Bodyweight Assisted Sissy Squat",
+     "raw": "Bodyweight Assisted Sissy Squat",
+     "area": "Legs",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 13,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 16,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 15,
+       "note": null
+      }
+     ]
+    }
+   ],
+   "session_sec": 4102
+  },
+  {
+   "session_seq": 50,
+   "workout_type": "D",
+   "date": "2026-12-05",
+   "date_estimated": false,
+   "validated": true,
+   "week_start": "2026-11-30",
+   "day_of_week": "Sat",
+   "logged_at": "2026-12-05T14:30:27.954Z",
+   "cardio": {
+    "machine": "Elliptical",
+    "time_mmss": "5:00",
+    "time_sec": 300,
+    "distance_km": 0.23,
+    "incline_pct": null,
+    "raw": ""
+   },
+   "exercises": [
+    {
+     "en": "Cable High Single-Arm Rear Delt Fly",
+     "raw": "Cable High Single Arm Rear Delt Fly",
+     "area": "Shoulders",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 7,
+       "load_type": "one_side",
+       "left": 7,
+       "right": null,
+       "weight_raw": "7||-",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": 8,
+       "load_type": "one_side",
+       "left": 8,
+       "right": null,
+       "weight_raw": "8||-",
+       "reps": 6,
+       "note": null
+      },
+      {
+       "weight_kg": 8,
+       "load_type": "one_side",
+       "left": 8,
+       "right": null,
+       "weight_raw": "8||-",
+       "reps": 10,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Cable Lateral Raise",
+     "raw": "Cable Lateral Raises",
+     "area": "Shoulders",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 5,
+       "load_type": "one_side",
+       "left": 5,
+       "right": null,
+       "weight_raw": "5||-",
+       "reps": 8,
+       "note": null
+      },
+      {
+       "weight_kg": 5,
+       "load_type": "one_side",
+       "left": 5,
+       "right": null,
+       "weight_raw": "5||-",
+       "reps": 10,
+       "note": null
+      },
+      {
+       "weight_kg": 5,
+       "load_type": "one_side",
+       "left": 5,
+       "right": null,
+       "weight_raw": "5||-",
+       "reps": 9,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Dumbbell Seated Overhead Press",
+     "raw": "Dumbbell seated overhead press",
+     "area": "Shoulders",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 16,
+       "load_type": "per_side",
+       "left": 16,
+       "right": 16,
+       "weight_raw": "16||16",
+       "reps": 15,
+       "note": null
+      },
+      {
+       "weight_kg": 18,
+       "load_type": "per_side",
+       "left": 18,
+       "right": 18,
+       "weight_raw": "18||18",
+       "reps": 10,
+       "note": null
+      },
+      {
+       "weight_kg": 18,
+       "load_type": "per_side",
+       "left": 18,
+       "right": 18,
+       "weight_raw": "18||18",
+       "reps": 12,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Decline Bench Leg Raise (lower abs)",
+     "raw": "Abdominal inferior banco Declinado",
+     "area": "Abs",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 14,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 14,
+       "note": null
+      },
+      {
+       "weight_kg": null,
+       "load_type": "bodyweight",
+       "left": null,
+       "right": null,
+       "weight_raw": "-",
+       "reps": 14,
+       "note": null
+      }
+     ]
+    },
+    {
+     "en": "Cable Pallof Press",
+     "raw": "Cable Pallof Press",
+     "area": "Abs",
+     "note": null,
+     "sets": [
+      {
+       "weight_kg": 17.6,
+       "load_type": "one_side",
+       "left": 17.6,
+       "right": null,
+       "weight_raw": "17.6||-",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": 17.6,
+       "load_type": "one_side",
+       "left": 17.6,
+       "right": null,
+       "weight_raw": "17.6||-",
+       "reps": 12,
+       "note": null
+      },
+      {
+       "weight_kg": 17.6,
+       "load_type": "one_side",
+       "left": 17.6,
+       "right": null,
+       "weight_raw": "17.6||-",
+       "reps": 12,
+       "note": null
+      }
+     ]
+    }
+   ],
+   "session_sec": 4521
   }
  ]
 }

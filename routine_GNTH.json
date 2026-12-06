@@ -1,0 +1,65 @@
+{
+ "user": "GNTH",
+ "athlete": "Alexandre",
+ "generated": "2026-12-06T00:00:00.000Z",
+ "templates": [
+  {
+   "key": "A",
+   "label": "A — Chest & triceps",
+   "cardio": "Elliptical",
+   "exercises": [
+    "Dumbbell Bench Press",
+    "Dumbbell Incline Bench Press",
+    "Dumbbell Internally Rotated Incline Chest Fly",
+    "Barbell Close-Grip Bench Press",
+    "Cable Rope Triceps Extension (high pulley)"
+   ],
+   "label_pt": "A — Peito e tríceps"
+  },
+  {
+   "key": "B",
+   "label": "B — Back & biceps",
+   "cardio": "Treadmill",
+   "exercises": [
+    "Dumbbell Unilateral Row",
+    "Cable Rear Delt Row",
+    "Dumbbell Alternating Curl with Isometric Hold",
+    "Cable Single-Arm Bayesian Curl"
+   ],
+   "label_pt": "B — Costas e bíceps"
+  },
+  {
+   "key": "C",
+   "label": "C — Legs",
+   "cardio": "Treadmill",
+   "exercises": [
+    "Forward Lunge",
+    "Nordic Hamstring Curl",
+    "Dumbbell Sumo Squat",
+    "Calf Raise",
+    "Bodyweight Assisted Sissy Squat"
+   ],
+   "label_pt": "C — Pernas"
+  },
+  {
+   "key": "D",
+   "label": "D — Shoulders & core",
+   "cardio": "Treadmill",
+   "exercises": [
+    "Cable High Single-Arm Rear Delt Fly",
+    "Cable Lateral Raise",
+    "Dumbbell Seated Overhead Press",
+    "Decline Bench Leg Raise (lower abs)",
+    "Cable Pallof Press"
+   ],
+   "label_pt": "D — Ombros e core"
+  },
+  {
+   "key": "U",
+   "label": "U — Unique (one-off)",
+   "cardio": "Treadmill",
+   "exercises": [],
+   "label_pt": "U — Avulso (fora da rotação)"
+  }
+ ]
+}

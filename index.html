@@ -67,6 +67,22 @@ button.ck:active{transform:scale(.985)}
 .ck.done .ck-v{color:var(--good)}
 .ck.idle .ck-v{color:var(--muted)}
 /* ---- timer tab ---- */
+/* ---- collapsible settings sections ---- */
+details.sec{border:1px solid var(--border);border-radius:14px;background:var(--surface);
+ margin-bottom:12px;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;padding:14px 16px;font-size:16px;
+ font-weight:700;display:flex;align-items:center;gap:9px;-webkit-tap-highlight-color:transparent}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:"";width:7px;height:7px;flex:0 0 auto;
+ border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+ transform:rotate(-45deg);transition:transform .15s;margin-left:2px}
+details.sec[open]>summary::before{transform:rotate(45deg)}
+details.sec[open]>summary{border-bottom:1px solid var(--border)}
+details.sec>summary .sub{font-size:11.5px;font-weight:500;color:var(--muted);margin-left:auto;text-align:right}
+details.sec>.body{padding:14px 16px 16px}
+.userbadge{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--series);
+ border:1px solid color-mix(in srgb,var(--series) 45%,var(--border));border-radius:7px;
+ padding:2px 7px;margin-left:8px;vertical-align:3px}
 .optrow{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--border)}
 .optrow:last-child{border-bottom:0}
 .optrow .ot{flex:1;min-width:0}
@@ -75,6 +91,13 @@ button.ck:active{transform:scale(.985)}
 .optrow input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;margin:0;accent-color:var(--series)}
 .optrow input[type=number]{width:84px;flex:0 0 auto;text-align:center}
 .preset{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ready{color:var(--good);font-weight:700}
+.mtab td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calcout{border:1px solid var(--border);border-radius:12px;background:var(--surface);
+ padding:13px 15px;margin-top:12px}
+.calcout .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15;
+ color:var(--series)}
+.calcout .sub{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
 .preset .chip{padding:7px 13px;font-size:13.5px;font-variant-numeric:tabular-nums}
 main{max-width:860px;margin:0 auto;padding:16px 16px 60px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:var(--shadow)}
@@ -224,15 +247,14 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
 <body>
 <header>
   <div class="hbar">
-    <h1>Gym Log</h1>
+    <h1>Gym Log<span class="userbadge" id="userBadge"></span></h1>
     <button class="btn sec" id="themeBtn" type="button">Theme</button>
   </div>
   <div class="tabs" role="tablist">
     <button role="tab" id="tabLog" aria-selected="true">Log</button>
     <button role="tab" id="tabDash" aria-selected="false">Summary</button>
-    <button role="tab" id="tabEdit" aria-selected="false">Edit</button>
+    <button role="tab" id="tabEdit" aria-selected="false">Settings</button>
     <button role="tab" id="tabTimer" aria-selected="false">Timer</button>
-    <button role="tab" id="tabImport" aria-selected="false">Import</button>
   </div>
   <div class="clockbar">
     <button class="ck idle" id="restTm" type="button"
@@ -257,11 +279,11 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
       <button class="btn" id="sessGo" type="button">Start session</button>
       <button class="btn warn" id="clearDraft" type="button">Clear</button>
     </div>
-    <p class="hint" id="tplHint">Pick a workout to preload its usual exercises — then adjust freely.</p>
+    <p class="hint" id="tplHint"></p>
     <p class="hint" id="rotHint"></p>
-    <p class="hint" id="sessHint">Session clock not started.</p>
   </div>
 
+  <div class="banner" id="seedWarn" hidden></div>
   <div class="banner" id="autoBanner" hidden></div>
 
   <div class="card">
@@ -269,25 +291,19 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
     <div class="row">
       <div><label for="cMachine">Machine</label><select id="cMachine"></select></div>
       <div style="flex:0 1 96px;min-width:96px"><label for="cMin">Min</label>
-        <input id="cMin" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="8"></div>
+        <input id="cMin" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></div>
       <div style="flex:0 1 96px;min-width:96px"><label for="cSec">Sec</label>
-        <input id="cSec" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="11"></div>
+        <input id="cSec" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></div>
     </div>
     <div class="row" style="margin-top:8px">
-      <div><label for="cDist">Distance (km)</label><input id="cDist" type="number" step="0.01" inputmode="decimal" placeholder="0.70"></div>
-      <div id="cInclWrap"><label for="cIncl">Incline (%)</label><input id="cIncl" type="number" step="0.5" inputmode="decimal" placeholder="7.5"></div>
+      <div><label for="cDist">Distance (km)</label><input id="cDist" type="number" step="0.01" inputmode="decimal"></div>
+      <div id="cInclWrap"><label for="cIncl">Incline (%)</label><input id="cIncl" type="number" step="0.5" inputmode="decimal"></div>
     </div>
     <p class="hint" id="cardioHint"></p>
-    <p class="hint">Two number fields, so the phone keypad is enough — no colon needed. Typing <code>811</code> in Min
-      splits itself into 8:11 when you move on.</p>
   </div>
 
   <div class="card">
     <h2>Exercises</h2>
-    <p class="hint" style="margin:-4px 0 10px">F1 timing colours, raced against <b>the last time you did the exercise</b>:
-      <b style="color:var(--good)">green</b> beat that same set, <b style="color:var(--f1-yt)">yellow</b> matched or missed it.
-      A <b style="color:var(--f1-pt)">purple</b> card means the total load has passed your best ever for it.
-      The greyed numbers in each box are last time's.</p>
     <div id="excWrap"></div>
     <p class="hint" id="excEmpty">No exercises yet — add one below.</p>
   </div>
@@ -420,12 +436,67 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
     <div class="chartwrap"><svg class="chart" id="barChart"></svg><div class="tt" id="barTip"></div></div>
     <p class="note">Volume = weight × reps (dumbbells counted per hand, as logged). Bodyweight work carries reps but no tonnage. Every ISO week counts the same, however many sessions it held.</p>
   </div>
+
+  <details class="sec" id="secProg">
+    <summary>Weight increase<span class="sub" id="progSub"></span></summary>
+    <div class="body">
+      <p class="hint" style="margin:0 0 10px">Double progression: once every working set in your
+        last session reached the trigger reps, the weight has earned a bump. The suggestion holds
+        your estimated 1RM level, so it answers “what weight lands me back at the lower reps”.</p>
+      <div class="row">
+        <div><label for="progHi">Increase at (reps)</label>
+          <input id="progHi" type="number" min="1" max="50" step="1" inputmode="numeric" value="12"></div>
+        <div><label for="progLo">Land back at (reps)</label>
+          <input id="progLo" type="number" min="1" max="50" step="1" inputmode="numeric" value="8"></div>
+      </div>
+      <div id="progWrap" style="margin-top:12px"></div>
+    </div>
+  </details>
+
+  <div class="card">
+    <h2>Weight calculator</h2>
+    <p class="hint" style="margin:-4px 0 10px">Same weight at different reps, holding estimated 1RM
+      constant. Raw numbers — nothing rounded to a rack or a stack.</p>
+    <div class="row">
+      <div><label for="calcW">Current weight (kg)</label>
+        <input id="calcW" type="number" step="0.1" min="0" inputmode="decimal" placeholder="20"></div>
+      <div><label for="calcR">Current reps</label>
+        <input id="calcR" type="number" step="1" min="1" max="50" inputmode="numeric" placeholder="12"></div>
+      <div><label for="calcR2">New reps</label>
+        <input id="calcR2" type="number" step="1" min="1" max="50" inputmode="numeric" placeholder="8"></div>
+    </div>
+    <div class="calcout">
+      <div class="big" id="calcOut">—</div>
+      <div class="sub" id="calcSub">Fill the three fields.</div>
+    </div>
+  </div>
 </section>
 
-<!-- ============ EDIT ============ -->
+<!-- ============ SETTINGS ============ -->
 <section id="panelEdit" hidden>
-  <div class="card">
-    <h2>Edit template</h2>
+
+  <details class="sec" id="secUser" open>
+    <summary>User<span class="sub" id="userSub"></span></summary>
+    <div class="body">
+      <label for="userSel">Logging as</label>
+      <select id="userSel"></select>
+      <p class="hint" style="margin-top:10px">Each user keeps their own history, templates, catalog tweaks
+        and timer settings on this device — nothing is shared but the exercise catalog.
+        Switching reloads the app.</p>
+      <p class="hint" id="userFiles"></p>
+      <div style="margin-top:12px"><label for="langSel">Language / Idioma</label>
+        <select id="langSel">
+          <option value="en">English</option>
+          <option value="pt">Português (Brasil)</option>
+        </select></div>
+      <p class="hint">Changes exercise, muscle, machine and workout names. The rest of the
+        interface stays in English for now.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="secTpl">
+    <summary>Edit template<span class="sub" id="tplSub"></span></summary>
+    <div class="body">
     <div class="row">
       <div><label for="edTplSel">Template</label><select id="edTplSel"></select></div>
       <div><label for="edCardio">Cardio machine</label><select id="edCardio"></select></div>
@@ -441,11 +512,17 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
       <button class="btn sec" id="edRevert" type="button">Reset to default</button>
     </div>
     <p class="hint" id="edHint">Changes affect “Load suggestion” on the Log tab. Saved on this device.</p>
-  </div>
+    </div>
+  </details>
 
-  <div class="card">
-    <h2>Add / edit exercise</h2>
-    <div><label for="exName">Name</label><input id="exName" placeholder="e.g. Cable Lateral Raise" autocomplete="off"></div>
+  <details class="sec" id="secExc">
+    <summary>Add / edit exercise<span class="sub" id="excSub"></span></summary>
+    <div class="body">
+    <div><label for="exName">Name (English — the key everything joins on)</label>
+      <input id="exName" placeholder="e.g. Cable Lateral Raise" autocomplete="off"></div>
+    <div style="margin-top:8px"><label for="exNamePt">Nome em português</label>
+      <input id="exNamePt" placeholder="ex. Elevação Lateral na Polia" autocomplete="off"></div>
+    <p class="hint" id="catSrcHint" style="margin:8px 0 0"></p>
     <input type="hidden" id="exEditing" value="">
     <div class="row" style="margin-top:8px">
       <div><label for="exArea1">Primary muscle</label><select id="exArea1"></select></div>
@@ -475,8 +552,22 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
     <div class="row" style="margin-top:10px">
       <button class="btn sec" id="exportCatBtn" type="button">Export catalog.json</button>
     </div>
-    <p class="hint">Export &amp; commit <code>data/catalog.json</code> to the repo to share these changes across devices.</p>
-  </div>
+    <p class="hint">Export &amp; commit <code>catalog.json</code> to the repo to share these changes across devices.</p>
+    </div>
+  </details>
+
+  <details class="sec" id="secImport">
+    <summary>Import .json<span class="sub" id="importSub"></span></summary>
+    <div class="body">
+      <p class="hint" style="margin:0 0 10px">Load a <code>workouts-*.json</code> exported from this app.
+        Sessions are merged into this device: one with the same date and workout replaces the copy here,
+        everything else is kept. Only password-stamped sessions are accepted, and they land on the
+        <b id="importWho"></b> account.</p>
+      <button class="btn" id="importBtn" type="button">Choose JSON file…</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <p class="hint" id="importMsg" style="margin-top:10px"></p>
+    </div>
+  </details>
 </section>
 
 <!-- ============ TIMER ============ -->
@@ -547,18 +638,6 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
   </div>
 </section>
 
-<!-- ============ IMPORT ============ -->
-<section id="panelImport" hidden>
-  <div class="card">
-    <h2>Import sessions</h2>
-    <p class="hint" style="margin:-4px 0 10px">Load a <code>workouts-*.json</code> exported from this app.
-      Sessions are merged into this device: a session with the same date and workout replaces the one here,
-      everything else is kept. Only password-stamped sessions are accepted.</p>
-    <button class="btn" id="importBtn" type="button">Choose JSON file…</button>
-    <input type="file" id="importFile" accept="application/json,.json" hidden>
-    <p class="hint" id="importMsg" style="margin-top:10px"></p>
-  </div>
-</section>
 </main>
 
 <div class="bar" id="saveBar">
@@ -599,8 +678,48 @@ svg.chart{display:block;width:100%;height:auto;overflow:visible}
 <script>
 /* ===================== constants ===================== */
 const PASSWORD = "196966";           // client-side gate: a deterrent, not real security
-const LS_KEY = "gymSessions_v1";
-const LS_DRAFT = "gymDraft_v1";      // in-progress workout, held on this device only
+
+/* ===================== users =====================
+   Two people, kept completely apart: separate seed file in the repo, separate
+   localStorage, separate catalog overrides, separate templates, separate export.
+   Nothing is shared but the exercise catalog itself. The active user is a device
+   setting - her phone stays NTHL, his stays GNTH - and switching reloads the page
+   so no state from the other account can survive in memory. */
+const USERS=[{id:"GNTH",name:"Alexandre",seed:"./workouts.json",     file:"workouts"},
+             {id:"NTHL",name:"Nathália", seed:"./workouts-NTHL.json",file:"workouts-NTHL"}];
+/* Routines are personal and change often; the catalog is shared reference data that
+   barely moves. Keeping them in one file meant every routine tweak rewrote the
+   catalog, and an export from one account had to carefully re-inject the other
+   account's templates or wipe them. Separate files remove that failure mode. */
+const routineFile=id=>`./routine_${id}.json`;
+const LS_USER="gymUser_v1";
+function readUser(){try{const u=localStorage.getItem(LS_USER);
+  if(USERS.some(x=>x.id===u))return u;}catch(e){} return "GNTH";}
+let USER=readUser();
+const userMeta=()=>USERS.find(u=>u.id===USER)||USERS[0];
+/* every per-user key carries the id, so the two accounts cannot collide */
+const UK=k=>k+"_"+USER;
+/* the keys as they were before users existed: that data is Alex's, so hand it to
+   GNTH once rather than stranding 50 sessions under a name nobody reads again */
+function migrateLegacy(){
+  if(USER!=="GNTH")return;
+  [["gymSessions_v1"],["gymDraft_v1"],["gymCatalog_v1"],["gymTimers_v1"],
+   ["gymLastExport_v1"],["gymDraftBackup_v1"]].forEach(([k])=>{
+    try{const old=localStorage.getItem(k);
+      if(old!=null&&localStorage.getItem(k+"_GNTH")==null)localStorage.setItem(k+"_GNTH",old);
+    }catch(e){}});
+}
+migrateLegacy();
+function setUser(id){
+  if(!USERS.some(u=>u.id===id)||id===USER)return;
+  const live=draft&&draft.exercises&&draft.exercises.some(e=>e.sets.some(s=>s.reps!=null));
+  if(live&&!confirm("There is an unsaved session on this account. It stays saved here, but you are switching to the other user. Continue?"))return;
+  try{localStorage.setItem(LS_USER,id);}catch(e){}
+  location.reload();
+}
+
+const LS_KEY = UK("gymSessions_v1");
+const LS_DRAFT = UK("gymDraft_v1");  // in-progress workout, held on this device only
 const AREAS = ["Chest","Back","Shoulders","Biceps","Triceps","Legs","Forearms","Abs","Other"];
 const AVAR = a => `var(--m-${Math.max(1,AREAS.indexOf(a)+1)})`;
 const METRICS = {top_weight:{label:"Top weight",unit:" kg",zero:false},est_1rm:{label:"Est. 1RM",unit:" kg",zero:false},
@@ -641,13 +760,35 @@ function t2s(t){if(!t)return null;const p=String(t).split(":");if(p.length!==2)r
 /* cardio time: two digit-only fields (phone keypads have no colon) */
 const digits=v=>String(v==null?"":v).replace(/[^0-9]/g,"");
 function hasIncline(){return (CAT.incline_machines||[]).indexOf($("cMachine").value)>=0;}
+/* The greyed numbers are the last warm-up actually logged on this machine, the
+   same contract the set rows use - a fixed 8:11 / 0.70 told you nothing. */
+function lastCardio(machine){
+  const S=allSessions();
+  for(let i=S.length-1;i>=0;i--){
+    const c=S[i].cardio;
+    if(c&&c.machine&&c.machine!=="None"&&(!machine||c.machine===machine))return c;
+  }
+  return null;
+}
+function paintCardioPh(){
+  const m=$("cMachine").value,c=lastCardio(m==="None"?null:m);
+  const t=c?t2s(c.time_mmss)??c.time_sec:null;
+  const set=(id,v)=>{$(id).placeholder=v==null||v===""?"":String(v);};
+  set("cMin",t==null?"":Math.floor(t/60));
+  set("cSec",t==null?"":String(t%60).padStart(2,"0"));
+  set("cDist",c&&c.distance_km!=null?c.distance_km:"");
+  set("cIncl",c&&c.incline_pct!=null?c.incline_pct:"");
+  return c;
+}
 function syncCardio(){
   const m=$("cMachine").value,off=m==="None",inc=hasIncline()&&!off;
   $("cInclWrap").hidden=!inc;
   if(!inc)$("cIncl").value="";
   ["cMin","cSec","cDist"].forEach(id=>{$(id).disabled=off;if(off)$(id).value="";});
+  const c=paintCardioPh();
   $("cardioHint").textContent=off?"No cardio logged for this session."
-    :inc?"":m+" has no incline, so that field is hidden.";
+    :(inc?"":m+" has no incline, so that field is hidden.")+
+     (c?(inc?"":" · ")+"greyed numbers are your last "+c.machine+" warm-up":"");
 }
 function cardioSec(){const m=+digits($("cMin").value)||0,s=+digits($("cSec").value)||0;
   return (m||s)?m*60+Math.min(59,s):null;}
@@ -673,13 +814,13 @@ $("themeBtn").onclick=()=>{const t=curTheme()==="dark"?"light":"dark";root.setAt
   try{localStorage.setItem("gymTheme",t);}catch(e){} if(!$("panelDash").hidden)renderDash();};
 
 /* ===================== tabs ===================== */
-const TABS=["log","dash","edit","timer","import"];
+const TABS=["log","dash","edit","timer"];
 TABS.forEach(t=>$("tab"+cap(t)).onclick=()=>switchTab(t));
 function switchTab(t){
   TABS.forEach(x=>{$("tab"+cap(x)).setAttribute("aria-selected",String(x===t));
     $("panel"+cap(x)).hidden=x!==t;});
   $("saveBar").hidden=t!=="log";
-  if(t==="dash")renderDash();
+  if(t==="dash"){renderDash();renderProg();}
   if(t==="edit")renderEdit();
   if(t==="timer")renderTimerTab();
 }
@@ -689,17 +830,18 @@ function switchTab(t){
 function loadLocal(){try{const all=JSON.parse(localStorage.getItem(LS_KEY)||"[]");
     LOCAL=all.filter(s=>s&&s.validated===true);}catch(e){LOCAL=[];}}
 function saveLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(LOCAL));}catch(e){alert("Could not save locally — storage blocked.");}}
-/* A session is identified by date + workout type. The uploaded workouts.json is
-   the curated copy, so it wins over anything still sitting in local storage; among
-   equals the newest logged_at wins. Without this a session that was logged on the
-   phone AND exported into the seed file gets counted twice. */
+/* A session is identified by date + workout type. The DEVICE is the live copy and
+   the repo file is a snapshot that can be weeks behind, so local wins and the seed
+   only fills the gaps; among two of the same kind the newest logged_at wins. Without
+   this a session logged on the phone AND present in the seed gets counted twice -
+   and with it the wrong way round, a stale repo file silently reverts a fresh lap. */
 function dedupe(list){
   const by={};
   list.forEach(s=>{
     const k=s.date+"|"+(s.workout_type||"");
     const cur=by[k];
     if(!cur){by[k]=s;return;}
-    if(cur._seed!==s._seed){if(s._seed)by[k]=s;return;}      // seed beats local
+    if(cur._seed!==s._seed){if(!s._seed)by[k]=s;return;}     // local beats seed
     if((s.logged_at||"")>(cur.logged_at||""))by[k]=s;        // else newest wins
   });
   return Object.values(by);
@@ -801,7 +943,7 @@ function restoreDraftLS(){
    suspends JS the moment the screen goes off, so anything counting frames
    would stop with it. Reading the clock on each tick means the numbers are
    still right after the app has been in the background for twenty minutes. */
-const LS_TM="gymTimers_v1";
+const LS_TM=UK("gymTimers_v1");
 const TM_DEF={restLen:90,restEnd:null,restAuto:true,sessStart:null,sessEnd:null,
               capMin:90,autoAt:null,
               sound:true,vib:true,tick:true,over:true,wake:false};
@@ -872,7 +1014,7 @@ function sessStart(){
 }
 /* The device is the source of truth; the repo file is an occasional snapshot.
    Show what the next export will be built from, and catch a wiped device. */
-const LS_EXP="gymLastExport_v1";
+const LS_EXP=UK("gymLastExport_v1");
 function openBase(){
   const all=allSessions(),loc=all.filter(s=>!s._seed);
   const last=a=>a.length?`${shortDate(a[a.length-1].date)} (${a[a.length-1].workout_type})`:"none";
@@ -901,13 +1043,11 @@ function sessSec(){
   return ((TM.sessEnd||Date.now())-TM.sessStart)/1000;
 }
 function paintSess(){
-  const v=$("sessV"),card=$("sessTm"),go=$("sessGo"),h=$("sessHint");if(!v)return;
+  const v=$("sessV"),card=$("sessTm"),go=$("sessGo");if(!v)return;
   const live=!!(TM.sessStart&&!TM.sessEnd);
   v.textContent=hmmss(sessSec());
   card.classList.remove("run","idle");card.classList.add(live?"run":"idle");
   if(go)go.textContent=TM.sessStart?"Restart":"Start session";
-  if(h)h.textContent=!TM.sessStart?"Session clock not started."
-    :`Session started ${new Date(TM.sessStart).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})} · auto-draft at ${TM.capMin} min · resets on export.`;
   if(live)wakeOn();else wakeOff();
 }
 
@@ -916,7 +1056,7 @@ function paintSess(){
    actually gets lost is a long session that never reaches Save workout.
    Once the cap passes, hold the whole draft, keep a separate snapshot that
    Clear cannot touch, and say so. It never exports on its own. */
-const LS_BAK="gymDraftBackup_v1";
+const LS_BAK=UK("gymDraftBackup_v1");
 let autoShown=false;
 function autoSnapshot(){
   try{localStorage.setItem(LS_BAK,JSON.stringify({at:new Date().toISOString(),
@@ -1008,7 +1148,7 @@ function tick(){paintRest();paintSess();autoCheck();
 function startTicking(){if(tmTimer)clearInterval(tmTimer);tmTimer=setInterval(tick,500);tick();}
 
 /* ---- catalog overrides (on-device, layered on the seed catalog.json) ---- */
-const LSCAT="gymCatalog_v1";
+const LSCAT=UK("gymCatalog_v1");
 function loadCat(){try{const o=JSON.parse(localStorage.getItem(LSCAT));if(o){COV.exercises=o.exercises||{};COV.templates=o.templates||{};}}catch(e){}}
 function saveCat(){try{localStorage.setItem(LSCAT,JSON.stringify(COV));}catch(e){alert("Could not save catalog on this device.");}}
 function applyCatOverrides(){
@@ -1017,7 +1157,9 @@ function applyCatOverrides(){
     ["area2","area3"].forEach(k=>{if(!m[k])delete m[k];});byEn[o.en]=m;});
   CAT.exercises=Object.values(byEn).filter(e=>!e._deleted)
     .sort((a,b)=>MUSCLES.indexOf(a.area)-MUSCLES.indexOf(b.area)||a.en.localeCompare(b.en));
-  CAT.templates=SEEDCAT.templates.map(t=>{const o=COV.templates[t.key];return o?{...t,...o}:{...t};});
+  /* each user's template set is its own file, loaded into SEEDTPL at boot */
+  const base=SEEDTPL||[];
+  CAT.templates=base.map(t=>{const o=COV.templates[t.key];return o?{...t,...o}:{...t};});
   CAT.areas=SEEDCAT.areas;CAT.machines=SEEDCAT.machines;
   CAT.regions=SEEDCAT.regions||[];CAT.area_regions=SEEDCAT.area_regions||{};
   CAT.incline_machines=SEEDCAT.incline_machines||[];
@@ -1031,25 +1173,128 @@ function musclesOf(en,area){
 }
 const regionMeta=k=>(CAT.regions||[]).find(r=>r.key===k)||{key:k,group:k,sub:""};
 
-/* ===================== boot ===================== */
-Promise.all([fetch("./catalog.json").then(r=>r.json()),
-             fetch("./workouts.json").then(r=>r.json()).catch(()=>({sessions:[]})),
-             fetch("./body.svg").then(r=>r.ok?r.text():null).catch(()=>null)])
- .then(([cat,wk,bsvg])=>{
+/* ===================== boot =====================
+   What is on the device is what counts. The repo seed is a fallback: if it cannot
+   be fetched the app still runs on local storage and says so, instead of throwing
+   away a working log because the network blinked. The catalog is the one file the
+   app genuinely cannot render without, so the last good copy is kept on the device
+   too and used when the fetch fails. */
+const LS_CATSEED="gymCatalogSeed_v1";   // shared: the shipped catalog, not a user's edits
+const LS_TPLSEED=UK("gymRoutineSeed_v1");
+let SEEDFAIL=null,CATSRC="repo",CATN={repo:0,device:0};
+let SEEDTPL=[],TPLFAIL=null;
+/* The routine file gets the cache-fallback treatment but NOT the fullest-wins rule:
+   a routine legitimately shrinks when an exercise is dropped, so "more is better"
+   would quietly resurrect what someone just removed. Newest wins, full stop. */
+function pickRoutines(fetched){
+  if(fetched&&Array.isArray(fetched.templates)){
+    try{localStorage.setItem(LS_TPLSEED,JSON.stringify(fetched.templates));}catch(e){}
+    return fetched.templates;
+  }
+  try{const c=JSON.parse(localStorage.getItem(LS_TPLSEED)||"null");
+    if(Array.isArray(c))return c;}catch(e){}
+  return [];
+}
+/* Exercises only ever get added, so between the file in the repo and the fullest
+   copy this device has seen, the longer list is the better one: it means the repo
+   file is behind an export that has not been committed yet. The winner is kept on
+   the device, so the cache never shrinks back. */
+function pickCatalog(fetched){
+  let cached=null;
+  try{cached=JSON.parse(localStorage.getItem(LS_CATSEED)||"null");}catch(e){}
+  const nx=c=>(c&&Array.isArray(c.exercises)&&c.exercises.length)||0;
+  CATN={repo:nx(fetched),device:nx(cached)};
+  const best=CATN.repo>=CATN.device?fetched:cached;
+  CATSRC=best===fetched?"repo":"device";
+  if(best&&nx(best)>=CATN.device){
+    try{localStorage.setItem(LS_CATSEED,JSON.stringify(best));}catch(e){}}
+  return best;
+}
+function paintCatSrc(){
+  const el=$("catSrcHint");if(!el)return;
+  if(CATSRC==="device"&&CATN.device>CATN.repo)
+    el.innerHTML=`<span class="warnline">Using this device's catalog — it has ${CATN.device} exercises, `+
+      `the repo's <code>catalog.json</code> only ${CATN.repo}. Export and commit it to catch the repo up.</span>`;
+  else el.textContent=`Catalog from the repo · ${CATN.repo} exercises.`;
+}
+const getJSON=u=>fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status));
+Promise.all([
+  getJSON("./catalog.json").catch(()=>null).then(pickCatalog),
+  getJSON(userMeta().seed).then(w=>({ok:true,w})).catch(e=>({ok:false,e})),
+  fetch("./body.svg").then(r=>r.ok?r.text():null).catch(()=>null),
+  getJSON(routineFile(USER)).then(r=>({ok:true,r})).catch(e=>({ok:false,e}))])
+ .then(([cat,res,bsvg,rt])=>{
+   if(!cat)throw 0;
    if(bsvg)BODYSVG=loadBodySVG(bsvg);SEEDCAT=cat;CAT={areas:cat.areas,machines:cat.machines,exercises:[],templates:[]};
-   SEED=wk.sessions||[];SEEDGEN=wk.generated||null;loadLocal();loadCat();applyCatOverrides();initUI();})
+   const wk=res.ok?(res.w||{}):{};
+   SEED=wk.sessions||[];SEEDGEN=wk.generated||null;
+   SEEDFAIL=res.ok?null:String(res.e);
+   SEEDTPL=pickRoutines(rt.ok?rt.r:null);
+   TPLFAIL=rt.ok?null:String(rt.e);
+   loadLocal();loadCat();applyCatOverrides();initUI();paintSeedWarn();paintCatSrc();})
  .catch(()=>{document.querySelector("main").innerHTML=
-   '<div class="card"><h2>Could not load data files</h2><p class="hint">Serve this folder over http (GitHub Pages or a local server) — opening index.html directly from disk blocks fetch().</p></div>';});
+   '<div class="card"><h2>Could not load catalog.json</h2><p class="hint">Serve this folder over http (GitHub Pages or a local server) — opening index.html directly from disk blocks fetch(). No cached copy on this device either.</p></div>';});
+function paintSeedWarn(){
+  const b=$("seedWarn");if(!b)return;
+  const bits=[];
+  if(SEEDFAIL!=null)
+    bits.push(`<b>${userMeta().seed.replace("./","")} did not load</b> (${SEEDFAIL}). `+
+      `Running on this device's ${LOCAL.length} saved session${LOCAL.length===1?"":"s"} alone — `+
+      `history older than that is missing until the file loads again. Logging and export still work.`);
+  if(TPLFAIL!=null&&!SEEDTPL.length)
+    bits.push(`<b>${routineFile(USER).replace("./","")} did not load</b> (${TPLFAIL}). `+
+      `No saved routines, so <i>Load suggestion</i> has nothing to offer — add exercises by hand, `+
+      `or build the routines in Settings and export the file.`);
+  if(!bits.length){b.hidden=true;return;}
+  b.hidden=false;b.innerHTML=`<span>${bits.join("<br><br>")}</span>`;
+}
+
+/* open the Settings tab with one section expanded and the others shut */
+function openSetting(id){
+  switchTab("edit");
+  ["secUser","secTpl","secExc","secImport"].forEach(s=>{const el=$(s);if(el)el.open=(s===id);});
+  const el=$(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* both of these get rebuilt on a language switch, so they live outside initUI */
+function fillMachines(){
+  const sel=$("cMachine"),cur=sel.value;
+  sel.innerHTML="";
+  CAT.machines.forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=machLabel(m);sel.appendChild(o);});
+  if(cur)sel.value=cur;
+}
+function fillAreaChips(){
+  const box=$("areaChips");box.innerHTML="";
+  ["All"].concat(CAT.areas).forEach(a=>{const b=document.createElement("button");b.className="chip";b.type="button";
+    b.textContent=areaLabel(a);b.setAttribute("aria-pressed",String(a===areaFilter));
+    b.onclick=()=>{areaFilter=a;[...box.children].forEach(c=>c.setAttribute("aria-pressed",String(c===b)));renderExList();};
+    box.appendChild(b);});
+}
+function paintUserUI(){
+  const m=userMeta();
+  $("userBadge").textContent=m.id;
+  $("userSub").textContent=`${m.id} — ${m.name}`;
+  $("importWho").textContent=`${m.id} — ${m.name}`;
+  $("userFiles").innerHTML=`Your two files in the repo: <code>${m.seed.replace("./","")}</code> `+
+    `(history — exports as <code>${m.file}-YYYY-MM-DD.json</code>) and `+
+    `<code>${routineFile(m.id).replace("./","")}</code> (routines). `+
+    `<code>catalog.json</code> is shared by both of you.`;
+  $("tplSub").textContent=`${CAT.templates.length} templates`;
+  $("excSub").textContent=`${CAT.exercises.length} exercises`;
+  $("importSub").textContent=`${LOCAL.length} on this device`;
+}
 
 function initUI(){
+  $("userSel").innerHTML=USERS.map(u=>`<option value="${u.id}">${u.id} — ${u.name}</option>`).join("");
+  $("userSel").value=USER;
+  $("userSel").onchange=()=>setUser($("userSel").value);
+  $("langSel").value=LANG;
+  $("langSel").onchange=()=>setLang($("langSel").value);
+  paintUserUI();
   $("wDate").value=todayISO();
   refreshTypeOptions();
-  CAT.machines.forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;$("cMachine").appendChild(o);});
+  fillMachines();
   $("cMachine").value="Treadmill";syncCardio();
-  ["All"].concat(CAT.areas).forEach(a=>{const b=document.createElement("button");b.className="chip";b.type="button";
-    b.textContent=a;b.setAttribute("aria-pressed",String(a==="All"));
-    b.onclick=()=>{areaFilter=a;[...$("areaChips").children].forEach(c=>c.setAttribute("aria-pressed",String(c===b)));renderExList();};
-    $("areaChips").appendChild(b);});
+  fillAreaChips();
   $("exSearch").oninput=renderExList;
   $("loadTpl").onclick=loadTemplate;
   $("clearDraft").onclick=()=>{if(confirm("Clear the current workout draft? The held copy is discarded too.")){
@@ -1072,7 +1317,7 @@ function initUI(){
   $("cxCancel").onclick=()=>showCustom(false);
   $("cxName").onkeydown=e=>{if(e.key==="Enter")addCustom();};
   $("baseOk").onclick=()=>{$("baseModal").hidden=true;beginSess();};
-  $("baseImport").onclick=()=>{$("baseModal").hidden=true;switchTab("import");};
+  $("baseImport").onclick=()=>{$("baseModal").hidden=true;openSetting("secImport");};
   $("baseCancel").onclick=()=>{$("baseModal").hidden=true;};
   $("saveBtn").onclick=openPw;
   $("pwCancel").onclick=()=>{$("pwModal").hidden=true;};
@@ -1134,6 +1379,40 @@ function initUI(){
 }
 
 /* ===================== catalog helpers ===================== */
+/* ===================== language =====================
+   Only the NAMES are translated, and only for display. Every join, every stored
+   session and every export still keys on the English `en` - switching language
+   must never fork the history. A missing pt falls back to the English name, so a
+   custom exercise someone adds in a hurry still shows up. */
+const LS_LANG=UK("gymLang_v1");
+function readLang(){try{const l=localStorage.getItem(LS_LANG);
+  if(l==="pt"||l==="en")return l;}catch(e){} return "en";}
+let LANG=readLang();
+const isPT=()=>LANG==="pt";
+function setLang(l){
+  if(l===LANG)return;
+  LANG=l;try{localStorage.setItem(LS_LANG,l);}catch(e){}
+  CAT.exercises.sort((a,b)=>MUSCLES.indexOf(a.area)-MUSCLES.indexOf(b.area)||
+    exLabel(a.en).localeCompare(exLabel(b.en),isPT()?"pt-BR":"en"));
+  fillMachines();fillAreaChips();syncCardio();
+  renderExList();renderDraft();renderEdit();renderCatList();refreshTypeOptions();
+  paintUserUI();paintRotHint();paintCatSrc();
+  if(!$("panelDash").hidden){renderDash();renderProg();}
+}
+/* display name for an exercise key */
+function exLabel(en){
+  if(!isPT())return en;
+  const e=catOf(en);
+  return (e&&e.pt)||en;
+}
+const areaLabel=a=>{if(!isPT())return a;
+  const m=(SEEDCAT&&SEEDCAT.areas_pt)||{};return m[a]||a;};
+const machLabel=m=>{if(!isPT())return m;
+  const t=(SEEDCAT&&SEEDCAT.machines_pt)||{};return t[m]||m;};
+const tplLabel=t=>(isPT()&&t.label_pt)||t.label;
+const regionLabel=k=>{const m=regionMeta(k);
+  return (isPT()&&m.sub_pt)||m.sub||m.key;};
+
 const catOf=en=>CAT.exercises.find(e=>e.en===en);
 function areaOf(en,fallback){const c=catOf(en);return c?c.area:(fallback||"Other");}
 
@@ -1141,12 +1420,12 @@ function areaOf(en,fallback){const c=catOf(en);return c?c.area:(fallback||"Other
 function loadTemplate(){
   const k=$("wType").value;if(!k){$("tplHint").textContent="Pick a workout first.";return;}
   const t=CAT.templates.find(x=>x.key===k);if(!t)return;
-  if(draft.exercises.length&&!confirm("Replace the current draft with the "+t.label+" suggestion?"))return;
+  if(draft.exercises.length&&!confirm("Replace the current draft with the "+tplLabel(t)+" suggestion?"))return;
   draft.exercises=t.exercises.map(en=>newExc(en));
   if(t.cardio&&CAT.machines.includes(t.cardio))$("cMachine").value=t.cardio;
   $("tplHint").textContent=t.exercises.length
-    ? `Loaded ${t.exercises.length} exercises from ${t.label} — adjust as needed.`
-    : `${t.label} has no preset exercises — add whatever you did today from Add exercise below.`;
+    ? `Loaded ${t.exercises.length} exercises from ${tplLabel(t)} — adjust as needed.`
+    : `${tplLabel(t)} has no preset exercises — add whatever you did today from Add exercise below.`;
   renderDraft();saveDraftLS();
 }
 /* The weight a set starts at: the SAME set index last time you did the exercise,
@@ -1184,15 +1463,18 @@ function addCustom(){
   showCustom(false);
 }
 const groupsOf=e=>[e.area,e.area2,e.area3].filter(Boolean);
-const ltLabel=lt=>lt==="per_side"?"per side":lt==="bodyweight"?"bodyweight":lt==="one_side"?"one side":"total";
+const ltLabel=lt=>{
+  if(isPT()){const m=(SEEDCAT&&SEEDCAT.load_types_pt)||{};if(m[lt])return m[lt];}
+  return lt==="per_side"?"per side":lt==="bodyweight"?"bodyweight":lt==="one_side"?"one side":"total";};
 function renderExList(){
   const q=$("exSearch").value.trim().toLowerCase();
   const list=CAT.exercises.filter(e=>(areaFilter==="All"||groupsOf(e).includes(areaFilter))&&
-    (!q||e.en.toLowerCase().includes(q)||(e.raw||"").toLowerCase().includes(q)));
+    (!q||e.en.toLowerCase().includes(q)||(e.pt||"").toLowerCase().includes(q)
+       ||(e.raw||"").toLowerCase().includes(q)));
   $("exList").innerHTML=list.map(e=>{const sec=groupsOf(e).slice(1);
     const lw=refW(e.en,0,e.load_type);
-    return `<button type="button" data-en="${e.en.replace(/"/g,"&quot;")}"><span>${e.en}
-     <span style="color:var(--muted);font-size:12px">· ${ltLabel(e.load_type)}${lw!=null?" · last "+fmt(lw)+" kg":""}${sec.length?" · also "+sec.join(", "):""}</span></span>
+    return `<button type="button" data-en="${e.en.replace(/"/g,"&quot;")}"><span>${exLabel(e.en)}
+     <span style="color:var(--muted);font-size:12px">· ${ltLabel(e.load_type)}${lw!=null?" · last "+fmt(lw)+" kg":""}${sec.length?" · also "+sec.map(areaLabel).join(", "):""}</span></span>
      <span class="tag" style="background:${AVAR(e.area)}">${e.area}</span></button>`;}).join("")
     ||'<div style="padding:12px;color:var(--muted);font-size:13px">No match.</div>';
   [...$("exList").children].forEach(b=>{if(b.dataset&&b.dataset.en)b.onclick=()=>addExc(b.dataset.en);});
@@ -1213,7 +1495,7 @@ function renderDraft(){
     return `<div class="exc${ex._dirty?" unsaved":ex._heldAt?" held":""}" id="exc${i}">
       <div class="exc-h">
         <div class="exc-id">
-          <div class="exc-name"><strong>${ex.en}</strong>
+          <div class="exc-name"><strong>${exLabel(ex.en)}</strong>
             <span class="tag pbtag" id="pb${i}" hidden>PB</span>
             <span class="tag" style="background:${AVAR(ex.area)}">${ex.area}</span></div>
           <div class="exc-mus">${musLabel(ex.en,ex.area)}</div>
@@ -1262,10 +1544,12 @@ function renderDraft(){
 function musRollup(en,area){
   const mg=musclesOf(en,area),by={};
   Object.keys(mg).forEach(k=>{
-    const m=regionMeta(k),p=m.parent||m.sub||k;
+    const m=regionMeta(k);
+    const p=(isPT()&&m.parent_pt)||m.parent||((isPT()&&m.sub_pt)||m.sub)||k;
+    const hd=isPT()?(m.head_pt||""):(m.head||"");
     const e=by[p]=by[p]||{sum:0,top:0,head:""};
     e.sum+=mg[k];
-    if(mg[k]>e.top){e.top=mg[k];e.head=m.head||"";}});
+    if(mg[k]>e.top){e.top=mg[k];e.head=hd;}});
   return Object.keys(by).map(p=>({parent:p,...by[p]})).sort((a,b)=>b.sum-a.sum);
 }
 function musLabel(en,area){
@@ -1469,11 +1753,12 @@ function renderLocalList(){
     if(confirm("Delete this saved session?")){LOCAL.splice(+b.dataset.dl,1);saveLocal();EXHIST=null;renderLocalList();}});
 }
 function exportJSON(){
-  const payload={athlete:"Alex",generated:new Date().toISOString(),unit:"kg",
+  const m=userMeta();
+  const payload={athlete:m.name,user:m.id,generated:new Date().toISOString(),unit:"kg",
     split:"A / B / C / D + U",sessions:allSessions().map(({_seed,...s})=>s)};
   const blob=new Blob([JSON.stringify(payload,null,1)],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download=`workouts-${todayISO()}.json`;document.body.appendChild(a);a.click();
+  a.download=`${m.file}-${todayISO()}.json`;document.body.appendChild(a);a.click();
   try{localStorage.setItem(LS_EXP,JSON.stringify({at:payload.generated,n:payload.sessions.length}));}catch(e){}
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
   /* the lap is on disk, so the session clock has done its job */
@@ -1491,7 +1776,7 @@ function importJSON(e){
     const newKeys=new Set(good.map(key));
     LOCAL=LOCAL.filter(s=>!newKeys.has(key(s))).concat(good);
     const ignored=local.length-good.length;
-    saveLocal();EXHIST=null;renderLocalList();renderDraft();paintRotHint();
+    saveLocal();EXHIST=null;renderLocalList();renderDraft();paintRotHint();paintUserUI();
     $("importMsg").textContent=`Imported ${good.length} validated session${good.length===1?"":"s"} at ${new Date().toLocaleTimeString()}.`+
       (ignored?` Ignored ${ignored} log${ignored===1?"":"s"} with no valid password stamp.`:"");
   }catch(err){$("importMsg").textContent="Could not read that file — is it a workouts JSON export?";}};
@@ -1541,6 +1826,61 @@ function niceScale(lo,hi,n){if(lo===hi)hi=lo+1;const st=niceNum(niceNum(hi-lo,fa
   for(let v=a;v<=b+st*.5;v+=st)t.push(Math.round(v*1e6)/1e6);return{lo:a,hi:b,ticks:t};}
 
 let AGG=null,lineGeo=null;
+/* Hold the Epley estimate level across a rep change:
+     w2 = w1 (1 + r1/30) / (1 + r2/30)
+   Deliberately unrounded - the rack ladder is a separate question, and snapping
+   here would hide how big the real jump is. */
+const isoWeight=(w,r1,r2)=>w*(1+r1/30)/(1+r2/30);
+
+function lastWorkingSession(en){
+  const S=allSessions();
+  for(let i=S.length-1;i>=0;i--){
+    const e=(S[i].exercises||[]).find(x=>x.en===en);
+    if(!e)continue;
+    const sets=e.sets.filter(s=>s.reps!=null&&s.weight_kg!=null);
+    if(sets.length)return {date:S[i].date,sets,load:e.load_type};
+  }
+  return null;
+}
+function renderProg(){
+  const wrap=$("progWrap");if(!wrap)return;
+  const hi=Math.max(1,+$("progHi").value||12),lo=Math.max(1,+$("progLo").value||8);
+  const rows=[];
+  (CAT.exercises||[]).forEach(c=>{
+    if(c.load_type==="bodyweight")return;
+    const h=lastWorkingSession(c.en);if(!h)return;
+    /* every working set has to clear the trigger - one good set is not progression */
+    const minR=Math.min(...h.sets.map(s=>s.reps));
+    const top=h.sets.reduce((a,s)=>oneRM(s)>oneRM(a)?s:a,h.sets[0]);
+    rows.push({en:c.en,date:h.date,w:top.weight_kg,r:top.reps,minR,
+               ready:minR>=hi,next:isoWeight(top.weight_kg,top.reps,lo)});
+  });
+  rows.sort((a,b)=>(b.ready-a.ready)||(b.minR-a.minR)||exLabel(a.en).localeCompare(exLabel(b.en)));
+  const ready=rows.filter(r=>r.ready);
+  $("progSub").textContent=rows.length?`${ready.length} of ${rows.length} ready`:"no history yet";
+  if(!rows.length){wrap.innerHTML='<p class="hint">Nothing logged yet.</p>';return;}
+  wrap.innerHTML=`<table class="mtab"><thead><tr><th>Exercise</th><th>Last</th>`+
+    `<th style="text-align:right">→ ${lo} reps</th></tr></thead><tbody>`+
+    rows.map(r=>`<tr${r.ready?' class="ready"':''}>`+
+      `<td>${r.ready?"▲ ":""}${exLabel(r.en)}<div class="sub">${shortDate(r.date)}`+
+        `${r.minR<r.r?` · all sets ≥ ${r.minR}`:""}</div></td>`+
+      `<td class="num">${fmt(r.w)} × ${r.r}</td>`+
+      `<td class="num">${r.ready?`<b>${fmt(r.next)} kg</b>`:`${fmt(r.next)} kg`}</td></tr>`).join("")+
+    `</tbody></table>`+
+    `<p class="hint" style="margin-top:10px">▲ = every set in that session hit ${hi}+ reps. `+
+    `Weights are per side where the exercise is logged that way.</p>`;
+}
+function calcWeight(){
+  const w=+$("calcW").value,r1=+$("calcR").value,r2=+$("calcR2").value;
+  const out=$("calcOut"),sub=$("calcSub");
+  if(!(w>0&&r1>0&&r2>0)){out.textContent="—";sub.textContent="Fill the three fields.";return;}
+  const e=w*(1+r1/30),w2=isoWeight(w,r1,r2),d=w2-w;
+  out.textContent=`${w2.toFixed(2)} kg`;
+  sub.innerHTML=`${fmt(w)} kg × ${r1} → <b>${w2.toFixed(2)} kg</b> × ${r2}`+
+    ` · ${d>=0?"+":""}${d.toFixed(2)} kg (${d>=0?"+":""}${(100*d/w).toFixed(1)}%)`+
+    `<br>Estimated 1RM held at ${e.toFixed(2)} kg.`;
+}
+
 function renderDash(){
   AGG=aggregate();
   $("kpis").innerHTML=[["Sessions",AGG.S.length],["Sets",AGG.nSets],["Volume",fmt0(AGG.vol)+" kg"],["Weeks",AGG.wk.length]]
@@ -1549,7 +1889,7 @@ function renderDash(){
   sel.innerHTML="";let groups={};
   AGG.ex.forEach((e,i)=>{(groups[e.area]=groups[e.area]||[]).push([e,i]);});
   AREAS.forEach(a=>{if(!groups[a])return;const og=document.createElement("optgroup");og.label=a;
-    groups[a].forEach(([e,i])=>{const o=document.createElement("option");o.value=i;o.textContent=`${e.en} (${e.pts.length}×)`;og.appendChild(o);});
+    groups[a].forEach(([e,i])=>{const o=document.createElement("option");o.value=i;o.textContent=`${exLabel(e.en)} (${e.pts.length}×)`;og.appendChild(o);});
     sel.appendChild(og);});
   const found=AGG.ex.findIndex(e=>e.en===prev);curEx=found>=0?found:Math.max(0,AGG.ex.findIndex(e=>e.pts.length>2));
   sel.value=curEx;
@@ -1659,14 +1999,14 @@ function draw1RM(){
     `fill="${e.col}" style="font-weight:700" text-anchor="${e.x>W-34?"end":"start"}">${e.txt}</text>`;});
   svg.innerHTML=g;
   $("rmLegend").innerHTML=rows.map((r,k)=>
-    `<span class="lg"><span class="sw" style="background:var(--m-${(k%9)+1})"></span>${r.en}</span>`).join("");
+    `<span class="lg"><span class="sw" style="background:var(--m-${(k%9)+1})"></span>${exLabel(r.en)}</span>`).join("");
   const tot=rows.map(r=>{const v=r.pts.map(p=>p.v);return v[v.length-1]/v[0]-1;});
   const avg=tot.reduce((a,b)=>a+b,0)/tot.length*100;
   $("rmCap").textContent=`${rows.length} exercise${rows.length===1?"":"s"} \u00b7 ${dates.length} sessions \u00b7 `+
     `average change ${avg>=0?"+":""}${fmt(avg)}% since each one's first logged session. Values in kg.`;
   svg.querySelectorAll("[data-rk]").forEach(c=>{
     c.onmouseenter=c.ontouchstart=()=>{const r=rows[+c.dataset.rk],p=r.pts[+c.dataset.ri],tip=$("rmTip");
-      tip.innerHTML=`<b>${r.en}</b><div class="big">${fmt(p.v)} kg</div><div style="color:var(--ink2)">${shortDate(p.date)}</div>`;
+      tip.innerHTML=`<b>${exLabel(r.en)}</b><div class="big">${fmt(p.v)} kg</div><div style="color:var(--ink2)">${shortDate(p.date)}</div>`;
       const rc=svg.getBoundingClientRect();tip.style.opacity=1;
       tip.style.left=Math.max(80,Math.min(rc.width-80,(+c.getAttribute("cx"))*(rc.width/W)))+"px";
       tip.style.top=Math.max(0,(+c.getAttribute("cy"))*(rc.height/H)-tip.offsetHeight-10)+"px";};
@@ -1867,14 +2207,14 @@ function drawBody(){
     `<thead><tr><th>Muscle</th><th>Anatomy</th><th class="n">${key==="volume"?"Tonnage":"Sets"}</th><th class="n">Share</th></tr></thead><tbody>`+
     (CAT.regions||[]).map(r=>({r,v:(data[r.key]||{})[key]||0}))
       .sort((a,b)=>b.v-a.v)
-      .map(({r,v})=>`<tr><td><span class="sw2" style="background:${heatColor(v/max)}"></span>${r.sub||r.key}
+      .map(({r,v})=>`<tr><td><span class="sw2" style="background:${heatColor(v/max)}"></span>${regionLabel(r.key)}
         <div class="sub">${r.parent||r.group} \u00b7 ${r.group}</div></td>
         <td class="sub">${(r.muscles||[]).join(", ")}</td>
         <td class="n">${v>0?fmt0(v)+unit:"\u2014"}</td>
         <td class="n">${v>0?fmt0(v/max*100)+"%":"\u2014"}</td></tr>`).join("")+"</tbody>";
   $("hlGroup").value=hlGroup;
   const per=heatPeriod==="all"?"all "+AGG.wk.length+" weeks":(AGG.wk.find(x=>x.ws===selWeek)||{}).label||"";
-  const untouched=(CAT.regions||[]).filter(r=>!((data[r.key]||{})[key]>0)).map(r=>r.sub||r.key);
+  const untouched=(CAT.regions||[]).filter(r=>!((data[r.key]||{})[key]>0)).map(r=>regionLabel(r.key));
   $("bodyCap").innerHTML=`Shaded by ${key==="volume"?"tonnage (weight \u00d7 reps)":"hard sets"} over ${per}, `+
     `split across each exercise's muscles by how much work they take \u2014 a prime mover counts 1, assisting muscles less. `+
     (untouched.length?`Untouched (deep purple): ${untouched.join(", ")}.`:"Every tracked muscle got work.")+
@@ -1883,7 +2223,7 @@ function drawBody(){
     el.onmouseenter=el.ontouchstart=()=>{
       svg.querySelectorAll('[data-k="'+el.dataset.k+'"]').forEach(x=>x.classList.add("lit"));
       const m=regionMeta(el.dataset.k),d2=data[el.dataset.k]||{volume:0,sets:0},tip=$("bodyTip");
-      tip.innerHTML=`<b>${m.sub||m.key}</b><div class="big">${fmt0(d2[key])}${key==="volume"?" kg":" sets"}</div>`+
+      tip.innerHTML=`<b>${regionLabel(m.key)}</b><div class="big">${fmt0(d2[key])}${key==="volume"?" kg":" sets"}</div>`+
         `<div style="color:var(--ink2)">${m.group} \u00b7 ${fmt0(d2[key]/max*100)}% of the hardest-worked</div>`+
         ((m.muscles||[]).length?`<div class="mus-list">${m.muscles.join(" \u00b7 ")}</div>`:"");
       const rc=svg.getBoundingClientRect(),bb=el.getBBox();tip.style.opacity=1;
@@ -1979,23 +2319,25 @@ function drawBars(){
 /* ===================== edit tab: templates + catalog ===================== */
 function refreshTypeOptions(){const sel=$("wType"),cur=sel.value;
   sel.innerHTML='<option value="">Blank</option>';
-  CAT.templates.forEach(t=>{const o=document.createElement("option");o.value=t.key;o.textContent=t.label;sel.appendChild(o);});
+  CAT.templates.forEach(t=>{const o=document.createElement("option");o.value=t.key;o.textContent=tplLabel(t);sel.appendChild(o);});
   sel.value=cur;}
 
 function setupEdit(){
   $("exArea1").innerHTML=MUSCLES.map(m=>`<option>${m}</option>`).join("");
   const opt2='<option value="">— none —</option>'+MUSCLES.map(m=>`<option>${m}</option>`).join("");
   $("exArea2").innerHTML=opt2;$("exArea3").innerHTML=opt2;
-  $("edCardio").innerHTML=CAT.machines.map(m=>`<option>${m}</option>`).join("");
+  $("edCardio").innerHTML=CAT.machines.map(m=>`<option value="${m}">${machLabel(m)}</option>`).join("");
   $("edTplSel").onchange=()=>{edKey=$("edTplSel").value;loadTplWork();};
   $("edAddBtn").onclick=()=>{const en=$("edAddSel").value;if(en){edWork.exercises.push(en);renderTplList();}};
   $("edSave").onclick=saveTemplate;$("edRevert").onclick=revertTemplate;
+  ["progHi","progLo"].forEach(id=>$(id).oninput=renderProg);
+  ["calcW","calcR","calcR2"].forEach(id=>$(id).oninput=calcWeight);
   $("exSaveBtn").onclick=saveExercise;$("exNewBtn").onclick=()=>fillExerciseForm(null);
   $("exDelBtn").onclick=deleteExercise;$("exportCatBtn").onclick=exportCatalog;$("catSearch").oninput=renderCatList;
   fillExerciseForm(null);
 }
 function renderEdit(){
-  $("edTplSel").innerHTML=CAT.templates.map(t=>`<option value="${t.key}">${t.label}</option>`).join("");
+  $("edTplSel").innerHTML=CAT.templates.map(t=>`<option value="${t.key}">${tplLabel(t)}</option>`).join("");
   if(!edKey||!CAT.templates.some(t=>t.key===edKey))edKey=(CAT.templates[0]||{}).key;
   $("edTplSel").value=edKey;
   fillAddSelect();loadTplWork();renderCatList();
@@ -2003,7 +2345,7 @@ function renderEdit(){
 function fillAddSelect(){const sel=$("edAddSel");sel.innerHTML="";const g={};
   CAT.exercises.forEach(e=>{(g[e.area]=g[e.area]||[]).push(e);});
   MUSCLES.forEach(a=>{if(!g[a])return;const og=document.createElement("optgroup");og.label=a;
-    g[a].forEach(e=>{const o=document.createElement("option");o.value=e.en;o.textContent=e.en;og.appendChild(o);});sel.appendChild(og);});}
+    g[a].forEach(e=>{const o=document.createElement("option");o.value=e.en;o.textContent=exLabel(e.en);og.appendChild(o);});sel.appendChild(og);});}
 function loadTplWork(){const t=CAT.templates.find(x=>x.key===edKey);if(!t)return;
   edWork={key:t.key,label:t.label,cardio:t.cardio||"None",exercises:[...t.exercises]};
   $("edLabel").value=edWork.label;
@@ -2025,15 +2367,20 @@ function mvTpl(i,d){const a=edWork.exercises,j=i+d;if(j<0||j>=a.length)return;[a
 function saveTemplate(){
   COV.templates[edKey]={label:($("edLabel").value||edKey).trim(),cardio:$("edCardio").value,exercises:[...edWork.exercises]};
   saveCat();applyCatOverrides();refreshTypeOptions();
-  $("edHint").textContent=`Saved “${COV.templates[edKey].label}” (${edWork.exercises.length} exercises) on this device.`;
+  exportRoutines();
+  $("edHint").innerHTML=`Saved “${COV.templates[edKey].label}” (${edWork.exercises.length} exercises) — `+
+    `<code>${routineFile(USER).replace("./","")}</code> exported. Commit it to keep your other devices in step.`;
   renderEdit();
 }
 function revertTemplate(){delete COV.templates[edKey];saveCat();applyCatOverrides();refreshTypeOptions();
-  $("edHint").textContent="Reverted this template to its built-in default.";renderEdit();}
+  exportRoutines();
+  $("edHint").innerHTML=`Reverted this template to the one in <code>${routineFile(USER).replace("./","")}</code> — `+
+    `file re-exported.`;renderEdit();}
 
 function fillExerciseForm(en){const e=en?catOf(en):null;
   $("exEditing").value=en||"";
   $("exName").value=e?e.en:"";$("exName").readOnly=!!en;
+  $("exNamePt").value=e&&e.pt?e.pt:"";
   $("exArea1").value=e?e.area:"Chest";
   $("exArea2").value=e&&e.area2?e.area2:"";$("exArea3").value=e&&e.area3?e.area3:"";
   $("exLoad").value=e?e.load_type:"per_side";
@@ -2050,13 +2397,22 @@ function saveExercise(){
   if(!name){$("exErr").textContent="Name is required.";return;}
   if(!editing&&catOf(name)){$("exErr").textContent="An exercise with that name already exists.";return;}
   const seed=SEEDCAT.exercises.find(e=>e.en===name);
-  const o={en:name,raw:seed?seed.raw:name,area:$("exArea1").value,
+  const ptName=($("exNamePt").value||"").trim();
+  const o={en:name,pt:ptName||(seed?seed.pt:"")||"",raw:seed?seed.raw:name,area:$("exArea1").value,
     area2:$("exArea2").value,area3:$("exArea3").value,load_type:$("exLoad").value,
     default_sets:Math.max(1,+$("exSets").value||3),
     last_weight:$("exWeight").value===""?null:+$("exWeight").value};
+  const isNew=!editing;
   COV.exercises[name]=o;saveCat();applyCatOverrides();
   fillAddSelect();renderCatList();renderExList();fillExerciseForm(name);
-  $("exErr").innerHTML='<span style="color:var(--good)">Saved.</span>';
+  /* A new exercise only exists in this device's overrides until the catalog is
+     committed, so write the file out there and then rather than trusting anyone
+     to remember the Export button. Editing an existing one does not trigger it. */
+  if(isNew){exportCatalog();
+    $("exErr").innerHTML='<span style="color:var(--good)">Saved — catalog.json exported. '+
+      'Commit it over the repo copy so the exercise reaches every device.</span>';}
+  else $("exErr").innerHTML='<span style="color:var(--good)">Saved.</span>';
+  paintUserUI();paintCatSrc();
 }
 function deleteExercise(){const en=$("exEditing").value;if(!en)return;
   const inTpl=CAT.templates.filter(t=>t.exercises.includes(en)).map(t=>t.key);
@@ -2071,7 +2427,7 @@ function renderCatList(){
   const list=CAT.exercises.filter(e=>!q||e.en.toLowerCase().includes(q));
   $("catCount").textContent=CAT.exercises.length;
   $("catList").innerHTML=list.map(e=>{const g=groupsOf(e),custom=!SEEDCAT.exercises.some(s=>s.en===e.en);
-    return `<button type="button" data-en="${e.en.replace(/"/g,"&quot;")}"><span>${e.en}
+    return `<button type="button" data-en="${e.en.replace(/"/g,"&quot;")}"><span>${exLabel(e.en)}
       <span style="color:var(--muted);font-size:12px">· ${g.join(" / ")} · ${ltLabel(e.load_type)}</span></span>
       ${custom?'<span class="tag" style="background:var(--m-9)">custom</span>':`<span class="tag" style="background:${AVAR(e.area)}">${e.area}</span>`}</button>`;}).join("")
     ||'<div style="padding:12px;color:var(--muted);font-size:13px">No match.</div>';
@@ -2079,18 +2435,39 @@ function renderCatList(){
     $("exName").scrollIntoView({behavior:"smooth",block:"center"});});
 }
 function exportCatalog(){
-  const strip=e=>{const o={en:e.en,raw:e.raw||e.en,area:e.area};
+  /* Reference data only: exercises, muscles and the pt layer. Routines live in
+     routine_<USER>.json and must never leak in here - that separation is what
+     stops one account's export clobbering the other's. */
+  const strip=e=>{const o={en:e.en};
+    if(e.pt)o.pt=e.pt;
+    o.raw=e.raw||e.en;o.area=e.area;
     if(e.area2)o.area2=e.area2;if(e.area3)o.area3=e.area3;
     o.load_type=e.load_type;o.last_weight=e.last_weight??null;o.default_sets=e.default_sets||3;
     if(e.muscles&&Object.keys(e.muscles).length)o.muscles=e.muscles;return o;};
   const out={areas:CAT.areas,machines:CAT.machines,incline_machines:CAT.incline_machines||[],
     exercises:CAT.exercises.map(strip),
-    templates:CAT.templates.map(t=>({key:t.key,label:t.label,cardio:t.cardio||"None",exercises:[...t.exercises]})),
     regions:CAT.regions||[],area_regions:CAT.area_regions||{}};
+  if(SEEDCAT.areas_pt)out.areas_pt=SEEDCAT.areas_pt;
+  if(SEEDCAT.machines_pt)out.machines_pt=SEEDCAT.machines_pt;
+  if(SEEDCAT.load_types_pt)out.load_types_pt=SEEDCAT.load_types_pt;
+  download("catalog.json",out);
+}
+function download(name,obj){
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"}));
-  a.download="catalog.json";document.body.appendChild(a);a.click();
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,1)],{type:"application/json"}));
+  a.download=name;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+}
+/* this user's routines, as the repo file. Saving a template writes it straight out,
+   the same bargain as a new exercise writing catalog.json. */
+function exportRoutines(){
+  const tpl=t=>{const o={key:t.key,label:t.label};
+    if(t.label_pt)o.label_pt=t.label_pt;
+    o.cardio=t.cardio||"None";o.exercises=[...t.exercises];return o;};
+  const m=userMeta();
+  download(routineFile(USER).replace("./",""),
+    {user:m.id,athlete:m.name,generated:new Date().toISOString(),
+     templates:CAT.templates.map(tpl)});
 }
 
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));

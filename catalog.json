@@ -18,6 +18,7 @@
  "exercises": [
   {
    "en": "Dumbbell Bench Press",
+   "pt": "Supino Reto com Halteres",
    "raw": "Dumbbell Bench Press",
    "area": "Chest",
    "area2": "Triceps",
@@ -37,6 +38,7 @@
   },
   {
    "en": "Dumbbell Chest Fly",
+   "pt": "Crucifixo Reto com Halteres",
    "raw": "Crux.",
    "area": "Chest",
    "area2": "Shoulders",
@@ -52,6 +54,7 @@
   },
   {
    "en": "Dumbbell Decline Bench Press",
+   "pt": "Supino Declinado com Halteres",
    "raw": "Declinado",
    "area": "Chest",
    "area2": "Triceps",
@@ -71,6 +74,7 @@
   },
   {
    "en": "Dumbbell Incline Bench Press",
+   "pt": "Supino Inclinado com Halteres",
    "raw": "Dumbbell Inclined Bench Press",
    "area": "Chest",
    "area2": "Shoulders",
@@ -90,6 +94,7 @@
   },
   {
    "en": "Dumbbell Incline Chest Fly",
+   "pt": "Crucifixo Inclinado com Halteres",
    "raw": "Crux. Inclinado",
    "area": "Chest",
    "area2": "Shoulders",
@@ -105,6 +110,7 @@
   },
   {
    "en": "Dumbbell Internally Rotated Incline Chest Fly",
+   "pt": "Crucifixo Inclinado com Rotação Interna (Halteres)",
    "raw": "Dumbbell Internally Rotated Inclined Chest Fly",
    "area": "Chest",
    "area2": "Shoulders",
@@ -121,6 +127,7 @@
   },
   {
    "en": "Barbell Deadlift",
+   "pt": "Levantamento Terra com Barra",
    "raw": "Lev. Terra barra",
    "area": "Back",
    "area2": "Legs",
@@ -146,6 +153,7 @@
   },
   {
    "en": "Dumbbell Rear Delt Row",
+   "pt": "Remada para Deltoide Posterior com Halteres",
    "raw": "Delt row",
    "area": "Back",
    "area2": "Shoulders",
@@ -166,6 +174,7 @@
   },
   {
    "en": "Dumbbell Unilateral Row",
+   "pt": "Remada Unilateral com Halter (Serrote)",
    "raw": "Dumbbell Row Unilateral",
    "area": "Back",
    "area2": "Biceps",
@@ -189,6 +198,7 @@
   },
   {
    "en": "V-Bar Cable Row",
+   "pt": "Remada Baixa com Triângulo (Polia)",
    "raw": "V-bar",
    "area": "Back",
    "area2": "Biceps",
@@ -211,6 +221,7 @@
   },
   {
    "en": "Barbell Overhead Press",
+   "pt": "Desenvolvimento Militar com Barra",
    "raw": "Overhead press",
    "area": "Shoulders",
    "area2": "Triceps",
@@ -232,6 +243,7 @@
   },
   {
    "en": "Cable High Single-Arm Rear Delt Fly",
+   "pt": "Crucifixo Inverso Unilateral na Polia Alta",
    "raw": "Cable High Single Arm Rear Delt Fly",
    "area": "Shoulders",
    "area2": "Back",
@@ -249,6 +261,7 @@
   },
   {
    "en": "Cable Lateral Raise",
+   "pt": "Elevação Lateral na Polia",
    "raw": "Cable Lateral Raises",
    "area": "Shoulders",
    "load_type": "one_side",
@@ -264,6 +277,7 @@
   },
   {
    "en": "Cable Rear Delt Row",
+   "pt": "Remada Alta para Deltoide Posterior na Polia",
    "raw": "Cable Rear Delt Row",
    "area": "Shoulders",
    "area2": "Back",
@@ -285,6 +299,7 @@
   },
   {
    "en": "Dumbbell Lateral Raise",
+   "pt": "Elevação Lateral com Halteres",
    "raw": "Elevação Lateral",
    "area": "Shoulders",
    "load_type": "per_side",
@@ -300,6 +315,7 @@
   },
   {
    "en": "Dumbbell Lying Reverse Fly (internally rotated)",
+   "pt": "Crucifixo Inverso Deitado com Rotação Interna (Halteres)",
    "raw": "Dumbbell lying reverse fly internally rotated",
    "area": "Shoulders",
    "load_type": "per_side",
@@ -316,6 +332,7 @@
   },
   {
    "en": "Dumbbell Seated Overhead Press",
+   "pt": "Desenvolvimento Sentado com Halteres",
    "raw": "Dumbbell seated overhead press",
    "area": "Shoulders",
    "area2": "Triceps",
@@ -335,6 +352,7 @@
   },
   {
    "en": "Face Pull",
+   "pt": "Face Pull (Puxada para o Rosto)",
    "raw": "Face pulls",
    "area": "Shoulders",
    "area2": "Back",
@@ -352,6 +370,7 @@
   },
   {
    "en": "Rear Delt Fly",
+   "pt": "Crucifixo Inverso",
    "raw": "Delta fly",
    "area": "Shoulders",
    "load_type": "total",
@@ -368,6 +387,7 @@
   },
   {
    "en": "Cable Single-Arm Bayesian Curl",
+   "pt": "Rosca Bayesiana Unilateral na Polia",
    "raw": "Cable Single Arm Bayesian Curl",
    "area": "Biceps",
    "area2": "Forearms",
@@ -384,6 +404,7 @@
   },
   {
    "en": "Cable Single-Arm Biceps Curl (behind)",
+   "pt": "Rosca Unilateral na Polia (por trás)",
    "raw": "Biceps unilateral atras",
    "area": "Biceps",
    "load_type": "total",
@@ -399,6 +420,7 @@
   },
   {
    "en": "Dumbbell Alternating Curl with Isometric Hold",
+   "pt": "Rosca Alternada com Isometria (Halteres)",
    "raw": "Dumbbell Isometric Hold 90 degree Biceps Curl",
    "area": "Biceps",
    "area2": "Forearms",
@@ -415,6 +437,7 @@
   },
   {
    "en": "Dumbbell Hammer Curl",
+   "pt": "Rosca Martelo com Halteres",
    "raw": "Rosca martelo concentrada",
    "area": "Biceps",
    "area2": "Forearms",
@@ -431,6 +454,7 @@
   },
   {
    "en": "Dumbbell Preacher Curl",
+   "pt": "Rosca Scott com Halteres",
    "raw": "Dumbbel pretcher curl",
    "area": "Biceps",
    "load_type": "total",
@@ -446,6 +470,7 @@
   },
   {
    "en": "EZ-Bar Biceps Curl",
+   "pt": "Rosca Direta com Barra W",
    "raw": "Biceps barra w",
    "area": "Biceps",
    "area2": "Forearms",
@@ -462,6 +487,7 @@
   },
   {
    "en": "Zottmann Curl",
+   "pt": "Rosca Zottmann",
    "raw": "Zottmann",
    "area": "Biceps",
    "area2": "Forearms",
@@ -478,6 +504,7 @@
   },
   {
    "en": "Barbell Close-Grip Bench Press",
+   "pt": "Supino Fechado com Barra",
    "raw": "Barbell Close Grip Bench Press",
    "area": "Triceps",
    "area2": "Chest",
@@ -497,6 +524,7 @@
   },
   {
    "en": "Cable Rope Pushdown",
+   "pt": "Tríceps Corda na Polia",
    "raw": "Cable row push down",
    "area": "Triceps",
    "load_type": "total",
@@ -510,6 +538,7 @@
   },
   {
    "en": "Cable Rope Triceps Extension (high pulley)",
+   "pt": "Extensão de Tríceps com Corda (Polia Alta)",
    "raw": "Triceps alto corda",
    "area": "Triceps",
    "load_type": "total",
@@ -523,6 +552,7 @@
   },
   {
    "en": "Dumbbell Skullcrusher",
+   "pt": "Tríceps Testa com Halteres",
    "raw": "Testa",
    "area": "Triceps",
    "load_type": "per_side",
@@ -536,6 +566,7 @@
   },
   {
    "en": "Dumbbell Unilateral Triceps Extension",
+   "pt": "Extensão de Tríceps Unilateral com Halter",
    "raw": "Triceps interno uni.",
    "area": "Triceps",
    "load_type": "total",
@@ -549,6 +580,7 @@
   },
   {
    "en": "Barbell Stiff-Leg Deadlift",
+   "pt": "Levantamento Terra Romeno com Barra (Stiff)",
    "raw": "Stiff",
    "area": "Legs",
    "area2": "Back",
@@ -570,6 +602,7 @@
   },
   {
    "en": "Bodyweight Assisted Sissy Squat",
+   "pt": "Agachamento Sissy Assistido (Peso Corporal)",
    "raw": "Bodyweight Assisted Sissy Squat",
    "area": "Legs",
    "area2": "Abs",
@@ -588,6 +621,7 @@
   },
   {
    "en": "Bulgarian Split Squat",
+   "pt": "Agachamento Búlgaro",
    "raw": "Bulgarian",
    "area": "Legs",
    "load_type": "one_side",
@@ -609,6 +643,7 @@
   },
   {
    "en": "Calf Raise",
+   "pt": "Elevação de Panturrilha",
    "raw": "Calf rises",
    "area": "Legs",
    "load_type": "total",
@@ -621,6 +656,7 @@
   },
   {
    "en": "Dumbbell Sumo Squat",
+   "pt": "Agachamento Sumô com Halter",
    "raw": "Dumbbell Sumo Squat",
    "area": "Legs",
    "area2": "Back",
@@ -643,6 +679,7 @@
   },
   {
    "en": "Forward Lunge",
+   "pt": "Avanço (Passada à Frente)",
    "raw": "Forward Lunge",
    "area": "Legs",
    "area2": "Abs",
@@ -665,6 +702,7 @@
   },
   {
    "en": "Hamstring Curl",
+   "pt": "Mesa Flexora",
    "raw": "(unnamed)",
    "area": "Legs",
    "load_type": "total",
@@ -679,6 +717,7 @@
   },
   {
    "en": "Hip Thrust",
+   "pt": "Elevação Pélvica",
    "raw": "Hip thurst",
    "area": "Legs",
    "load_type": "total",
@@ -697,6 +736,7 @@
   },
   {
    "en": "Nordic Hamstring Curl",
+   "pt": "Flexão Nórdica de Posteriores",
    "raw": "(?) Nordic",
    "area": "Legs",
    "load_type": "bodyweight",
@@ -714,6 +754,7 @@
   },
   {
    "en": "Barbell Behind-the-Back Wrist Curl",
+   "pt": "Rosca de Punho por Trás do Corpo com Barra",
    "raw": "Barbell behind the back wrist curl",
    "area": "Forearms",
    "load_type": "total",
@@ -726,6 +767,7 @@
   },
   {
    "en": "Cable Pallof Press",
+   "pt": "Pallof Press na Polia",
    "raw": "Cable Pallof Press",
    "area": "Abs",
    "area2": "Shoulders",
@@ -741,6 +783,7 @@
   },
   {
    "en": "Crunches",
+   "pt": "Abdominal Supra",
    "raw": "Abdominais",
    "area": "Abs",
    "load_type": "bodyweight",
@@ -754,6 +797,7 @@
   },
   {
    "en": "Decline Bench Leg Raise (lower abs)",
+   "pt": "Elevação de Pernas no Banco Declinado (abdômen inferior)",
    "raw": "Abdominal inferior banco Declinado",
    "area": "Abs",
    "load_type": "bodyweight",
@@ -769,61 +813,6 @@
    }
   }
  ],
- "templates": [
-  {
-   "key": "A",
-   "label": "A — Chest & triceps",
-   "cardio": "Elliptical",
-   "exercises": [
-    "Dumbbell Bench Press",
-    "Dumbbell Incline Bench Press",
-    "Dumbbell Internally Rotated Incline Chest Fly",
-    "Barbell Close-Grip Bench Press",
-    "Cable Rope Triceps Extension (high pulley)"
-   ]
-  },
-  {
-   "key": "B",
-   "label": "B — Back & biceps",
-   "cardio": "Treadmill",
-   "exercises": [
-    "Dumbbell Unilateral Row",
-    "Cable Rear Delt Row",
-    "Dumbbell Alternating Curl with Isometric Hold",
-    "Cable Single-Arm Bayesian Curl"
-   ]
-  },
-  {
-   "key": "C",
-   "label": "C — Legs",
-   "cardio": "Treadmill",
-   "exercises": [
-    "Forward Lunge",
-    "Nordic Hamstring Curl",
-    "Dumbbell Sumo Squat",
-    "Calf Raise",
-    "Bodyweight Assisted Sissy Squat"
-   ]
-  },
-  {
-   "key": "D",
-   "label": "D — Shoulders & core",
-   "cardio": "Treadmill",
-   "exercises": [
-    "Cable High Single-Arm Rear Delt Fly",
-    "Cable Lateral Raise",
-    "Dumbbell Seated Overhead Press",
-    "Decline Bench Leg Raise (lower abs)",
-    "Cable Pallof Press"
-   ]
-  },
-  {
-   "key": "U",
-   "label": "U — Unique (one-off)",
-   "cardio": "Treadmill",
-   "exercises": []
-  }
- ],
  "regions": [
   {
    "key": "chest_up",
@@ -833,7 +822,11 @@
    "head": "upper",
    "muscles": [
     "Pectoralis major (clavicular head)"
-   ]
+   ],
+   "sub_pt": "Peitoral superior",
+   "group_pt": "Peito",
+   "parent_pt": "Peitoral",
+   "head_pt": "superior"
   },
   {
    "key": "chest_mid",
@@ -843,7 +836,11 @@
    "head": "mid",
    "muscles": [
     "Pectoralis major (sternal head)"
-   ]
+   ],
+   "sub_pt": "Peitoral médio",
+   "group_pt": "Peito",
+   "parent_pt": "Peitoral",
+   "head_pt": "médio"
   },
   {
    "key": "chest_low",
@@ -854,7 +851,11 @@
    "muscles": [
     "Pectoralis major (costal head)",
     "Pectoralis minor"
-   ]
+   ],
+   "sub_pt": "Peitoral inferior",
+   "group_pt": "Peito",
+   "parent_pt": "Peitoral",
+   "head_pt": "inferior"
   },
   {
    "key": "delt_front",
@@ -864,7 +865,11 @@
    "head": "anterior",
    "muscles": [
     "Anterior deltoid"
-   ]
+   ],
+   "sub_pt": "Deltoide anterior",
+   "group_pt": "Ombros",
+   "parent_pt": "Deltoides",
+   "head_pt": "anterior"
   },
   {
    "key": "delt_side",
@@ -874,7 +879,11 @@
    "head": "lateral",
    "muscles": [
     "Lateral deltoid"
-   ]
+   ],
+   "sub_pt": "Deltoide lateral",
+   "group_pt": "Ombros",
+   "parent_pt": "Deltoides",
+   "head_pt": "lateral"
   },
   {
    "key": "delt_rear",
@@ -884,7 +893,11 @@
    "head": "posterior",
    "muscles": [
     "Posterior deltoid"
-   ]
+   ],
+   "sub_pt": "Deltoide posterior",
+   "group_pt": "Ombros",
+   "parent_pt": "Deltoides",
+   "head_pt": "posterior"
   },
   {
    "key": "rotator",
@@ -897,7 +910,11 @@
     "Infraspinatus",
     "Teres minor",
     "Subscapularis"
-   ]
+   ],
+   "sub_pt": "Manguito rotador",
+   "group_pt": "Manguito Rotador",
+   "parent_pt": "Manguito rotador",
+   "head_pt": ""
   },
   {
    "key": "traps_up",
@@ -907,7 +924,11 @@
    "head": "upper",
    "muscles": [
     "Trapezius (upper fibres)"
-   ]
+   ],
+   "sub_pt": "Trapézio superior",
+   "group_pt": "Costas",
+   "parent_pt": "Trapézio",
+   "head_pt": "superior"
   },
   {
    "key": "traps_mid",
@@ -917,7 +938,11 @@
    "head": "mid",
    "muscles": [
     "Trapezius (middle fibres)"
-   ]
+   ],
+   "sub_pt": "Trapézio médio",
+   "group_pt": "Costas",
+   "parent_pt": "Trapézio",
+   "head_pt": "médio"
   },
   {
    "key": "traps_low",
@@ -927,7 +952,11 @@
    "head": "lower",
    "muscles": [
     "Trapezius (lower fibres)"
-   ]
+   ],
+   "sub_pt": "Trapézio inferior",
+   "group_pt": "Costas",
+   "parent_pt": "Trapézio",
+   "head_pt": "inferior"
   },
   {
    "key": "lats",
@@ -937,7 +966,11 @@
    "head": "",
    "muscles": [
     "Latissimus dorsi"
-   ]
+   ],
+   "sub_pt": "Grande dorsal",
+   "group_pt": "Costas",
+   "parent_pt": "Grande dorsal",
+   "head_pt": ""
   },
   {
    "key": "rhomboids",
@@ -948,7 +981,11 @@
    "muscles": [
     "Rhomboid major",
     "Rhomboid minor"
-   ]
+   ],
+   "sub_pt": "Romboides",
+   "group_pt": "Costas",
+   "parent_pt": "Romboides",
+   "head_pt": ""
   },
   {
    "key": "erectors",
@@ -958,7 +995,11 @@
    "head": "",
    "muscles": [
     "Erector spinae"
-   ]
+   ],
+   "sub_pt": "Eretores da espinha",
+   "group_pt": "Costas",
+   "parent_pt": "Eretores da espinha",
+   "head_pt": ""
   },
   {
    "key": "abs_up",
@@ -969,7 +1010,11 @@
    "muscles": [
     "Rectus abdominis (upper)",
     "Transverse abdominis"
-   ]
+   ],
+   "sub_pt": "Abdômen superior",
+   "group_pt": "Abdômen",
+   "parent_pt": "Abdômen",
+   "head_pt": "superior"
   },
   {
    "key": "abs_low",
@@ -979,7 +1024,11 @@
    "head": "lower",
    "muscles": [
     "Rectus abdominis (lower)"
-   ]
+   ],
+   "sub_pt": "Abdômen inferior",
+   "group_pt": "Abdômen",
+   "parent_pt": "Abdômen",
+   "head_pt": "inferior"
   },
   {
    "key": "obliques",
@@ -990,7 +1039,11 @@
    "muscles": [
     "External oblique",
     "Internal oblique"
-   ]
+   ],
+   "sub_pt": "Oblíquos",
+   "group_pt": "Abdômen",
+   "parent_pt": "Oblíquos",
+   "head_pt": ""
   },
   {
    "key": "bi_long",
@@ -1000,7 +1053,11 @@
    "head": "long head",
    "muscles": [
     "Biceps brachii (long head)"
-   ]
+   ],
+   "sub_pt": "Bíceps cabeça longa",
+   "group_pt": "Braços",
+   "parent_pt": "Bíceps",
+   "head_pt": "cabeça longa"
   },
   {
    "key": "bi_short",
@@ -1010,7 +1067,11 @@
    "head": "short head",
    "muscles": [
     "Biceps brachii (short head)"
-   ]
+   ],
+   "sub_pt": "Bíceps cabeça curta",
+   "group_pt": "Braços",
+   "parent_pt": "Bíceps",
+   "head_pt": "cabeça curta"
   },
   {
    "key": "brachialis",
@@ -1020,7 +1081,11 @@
    "head": "",
    "muscles": [
     "Brachialis"
-   ]
+   ],
+   "sub_pt": "Braquial",
+   "group_pt": "Braços",
+   "parent_pt": "Braquial",
+   "head_pt": ""
   },
   {
    "key": "tri_long",
@@ -1030,7 +1095,11 @@
    "head": "long head",
    "muscles": [
     "Triceps brachii (long head)"
-   ]
+   ],
+   "sub_pt": "Tríceps cabeça longa",
+   "group_pt": "Braços",
+   "parent_pt": "Tríceps",
+   "head_pt": "cabeça longa"
   },
   {
    "key": "tri_lat",
@@ -1040,7 +1109,11 @@
    "head": "lateral head",
    "muscles": [
     "Triceps brachii (lateral head)"
-   ]
+   ],
+   "sub_pt": "Tríceps cabeça lateral",
+   "group_pt": "Braços",
+   "parent_pt": "Tríceps",
+   "head_pt": "cabeça lateral"
   },
   {
    "key": "tri_med",
@@ -1050,7 +1123,11 @@
    "head": "medial head",
    "muscles": [
     "Triceps brachii (medial head)"
-   ]
+   ],
+   "sub_pt": "Tríceps cabeça medial",
+   "group_pt": "Braços",
+   "parent_pt": "Tríceps",
+   "head_pt": "cabeça medial"
   },
   {
    "key": "fore_flex",
@@ -1061,7 +1138,11 @@
    "muscles": [
     "Wrist flexors",
     "Pronators"
-   ]
+   ],
+   "sub_pt": "Flexores do punho",
+   "group_pt": "Braços",
+   "parent_pt": "Antebraços",
+   "head_pt": "flexores"
   },
   {
    "key": "fore_ext",
@@ -1072,7 +1153,11 @@
    "muscles": [
     "Wrist extensors",
     "Supinators"
-   ]
+   ],
+   "sub_pt": "Extensores do punho",
+   "group_pt": "Braços",
+   "parent_pt": "Antebraços",
+   "head_pt": "extensores"
   },
   {
    "key": "glute_max",
@@ -1082,7 +1167,11 @@
    "head": "maximus",
    "muscles": [
     "Gluteus maximus"
-   ]
+   ],
+   "sub_pt": "Glúteo máximo",
+   "group_pt": "Quadril",
+   "parent_pt": "Glúteos",
+   "head_pt": "máximo"
   },
   {
    "key": "glute_med",
@@ -1093,7 +1182,11 @@
    "muscles": [
     "Gluteus medius",
     "Gluteus minimus"
-   ]
+   ],
+   "sub_pt": "Glúteo médio",
+   "group_pt": "Quadril",
+   "parent_pt": "Glúteos",
+   "head_pt": "médio"
   },
   {
    "key": "quad_rf",
@@ -1103,7 +1196,11 @@
    "head": "rectus femoris",
    "muscles": [
     "Rectus femoris"
-   ]
+   ],
+   "sub_pt": "Reto femoral",
+   "group_pt": "Coxas",
+   "parent_pt": "Quadríceps",
+   "head_pt": "reto femoral"
   },
   {
    "key": "quad_vl",
@@ -1114,7 +1211,11 @@
    "muscles": [
     "Vastus lateralis",
     "Vastus intermedius"
-   ]
+   ],
+   "sub_pt": "Vasto lateral",
+   "group_pt": "Coxas",
+   "parent_pt": "Quadríceps",
+   "head_pt": "vasto lateral"
   },
   {
    "key": "quad_vm",
@@ -1124,7 +1225,11 @@
    "head": "vastus medialis",
    "muscles": [
     "Vastus medialis"
-   ]
+   ],
+   "sub_pt": "Vasto medial",
+   "group_pt": "Coxas",
+   "parent_pt": "Quadríceps",
+   "head_pt": "vasto medial"
   },
   {
    "key": "ham_bf",
@@ -1134,7 +1239,11 @@
    "head": "biceps femoris",
    "muscles": [
     "Biceps femoris"
-   ]
+   ],
+   "sub_pt": "Bíceps femoral",
+   "group_pt": "Coxas",
+   "parent_pt": "Posteriores de coxa",
+   "head_pt": "bíceps femoral"
   },
   {
    "key": "ham_med",
@@ -1145,7 +1254,11 @@
    "muscles": [
     "Semitendinosus",
     "Semimembranosus"
-   ]
+   ],
+   "sub_pt": "Semitendíneo",
+   "group_pt": "Coxas",
+   "parent_pt": "Posteriores de coxa",
+   "head_pt": "semitendíneo"
   },
   {
    "key": "gastroc",
@@ -1155,7 +1268,11 @@
    "head": "gastrocnemius",
    "muscles": [
     "Gastrocnemius"
-   ]
+   ],
+   "sub_pt": "Gastrocnêmio",
+   "group_pt": "Panturrilhas",
+   "parent_pt": "Panturrilhas",
+   "head_pt": "gastrocnêmio"
   },
   {
    "key": "soleus",
@@ -1165,7 +1282,11 @@
    "head": "soleus",
    "muscles": [
     "Soleus"
-   ]
+   ],
+   "sub_pt": "Sóleo",
+   "group_pt": "Panturrilhas",
+   "parent_pt": "Panturrilhas",
+   "head_pt": "sóleo"
   }
  ],
  "area_regions": {
@@ -1223,5 +1344,29 @@
  },
  "incline_machines": [
   "Treadmill"
- ]
+ ],
+ "areas_pt": {
+  "Chest": "Peito",
+  "Back": "Costas",
+  "Shoulders": "Ombros",
+  "Biceps": "Bíceps",
+  "Triceps": "Tríceps",
+  "Legs": "Pernas",
+  "Forearms": "Antebraços",
+  "Abs": "Abdômen",
+  "Other": "Outros",
+  "All": "Todos"
+ },
+ "machines_pt": {
+  "Treadmill": "Esteira",
+  "Elliptical": "Elíptico",
+  "Bike": "Bicicleta",
+  "None": "Nenhum"
+ },
+ "load_types_pt": {
+  "bodyweight": "peso corporal",
+  "one_side": "um lado",
+  "per_side": "por lado",
+  "total": "total"
+ }
 }
