@@ -15,6 +15,9 @@
   "Bike",
   "None"
  ],
+ "incline_machines": [
+  "Treadmill"
+ ],
  "exercises": [
   {
    "en": "Dumbbell Bench Press",
@@ -27,7 +30,7 @@
    "last_weight": null,
    "default_sets": 3,
    "muscles": {
-    "chest_mid": 1.0,
+    "chest_mid": 1,
     "delt_front": 0.889,
     "chest_up": 0.667,
     "chest_low": 0.556,
@@ -46,7 +49,7 @@
    "last_weight": 14,
    "default_sets": 3,
    "muscles": {
-    "chest_mid": 1.0,
+    "chest_mid": 1,
     "delt_front": 0.889,
     "chest_up": 0.667,
     "chest_low": 0.556
@@ -63,7 +66,7 @@
    "last_weight": 20,
    "default_sets": 3,
    "muscles": {
-    "chest_low": 1.0,
+    "chest_low": 1,
     "chest_mid": 0.636,
     "delt_front": 0.545,
     "tri_long": 0.364,
@@ -83,7 +86,7 @@
    "last_weight": null,
    "default_sets": 3,
    "muscles": {
-    "chest_up": 1.0,
+    "chest_up": 1,
     "delt_front": 0.917,
     "chest_mid": 0.5,
     "tri_long": 0.333,
@@ -102,7 +105,7 @@
    "last_weight": 14,
    "default_sets": 3,
    "muscles": {
-    "chest_up": 1.0,
+    "chest_up": 1,
     "delt_front": 0.75,
     "chest_mid": 0.5,
     "chest_low": 0.167
@@ -118,7 +121,7 @@
    "last_weight": null,
    "default_sets": 3,
    "muscles": {
-    "chest_up": 1.0,
+    "chest_up": 1,
     "delt_front": 0.75,
     "chest_mid": 0.5,
     "rotator": 0.333,
@@ -135,7 +138,7 @@
    "last_weight": 60,
    "default_sets": 3,
    "muscles": {
-    "erectors": 1.0,
+    "erectors": 1,
     "glute_max": 0.64,
     "ham_bf": 0.4,
     "ham_med": 0.4,
@@ -152,6 +155,23 @@
    }
   },
   {
+   "en": "Cable Shrug",
+   "pt": "Encolhimento de Ombros na Polia",
+   "raw": "Cable Shrug",
+   "area": "Back",
+   "area2": "Forearms",
+   "load_type": "total",
+   "last_weight": 51.8,
+   "default_sets": 3,
+   "muscles": {
+    "traps_up": 1.0,
+    "traps_mid": 0.45,
+    "fore_flex": 0.35,
+    "traps_low": 0.2,
+    "rhomboids": 0.15
+   }
+  },
+  {
    "en": "Dumbbell Rear Delt Row",
    "pt": "Remada para Deltoide Posterior com Halteres",
    "raw": "Delt row",
@@ -161,7 +181,7 @@
    "last_weight": 16,
    "default_sets": 3,
    "muscles": {
-    "rhomboids": 1.0,
+    "rhomboids": 1,
     "delt_rear": 0.8,
     "lats": 0.6,
     "traps_mid": 0.18,
@@ -183,7 +203,7 @@
    "last_weight": null,
    "default_sets": 3,
    "muscles": {
-    "lats": 1.0,
+    "lats": 1,
     "rhomboids": 0.7,
     "bi_long": 0.2,
     "bi_short": 0.2,
@@ -206,7 +226,7 @@
    "last_weight": 51.6,
    "default_sets": 3,
    "muscles": {
-    "lats": 1.0,
+    "lats": 1,
     "rhomboids": 0.7,
     "bi_long": 0.2,
     "bi_short": 0.2,
@@ -229,7 +249,7 @@
    "last_weight": 18,
    "default_sets": 1,
    "muscles": {
-    "delt_front": 1.0,
+    "delt_front": 1,
     "delt_side": 0.6,
     "tri_long": 0.2,
     "tri_lat": 0.175,
@@ -251,7 +271,7 @@
    "last_weight": null,
    "default_sets": 3,
    "muscles": {
-    "delt_rear": 1.0,
+    "delt_rear": 1,
     "rotator": 0.45,
     "rhomboids": 0.35,
     "traps_mid": 0.113,
@@ -268,7 +288,7 @@
    "last_weight": null,
    "default_sets": 3,
    "muscles": {
-    "delt_side": 1.0,
+    "delt_side": 1,
     "delt_front": 0.2,
     "traps_up": 0.165,
     "traps_mid": 0.09,
@@ -286,7 +306,7 @@
    "last_weight": 38,
    "default_sets": 3,
    "muscles": {
-    "delt_rear": 1.0,
+    "delt_rear": 1,
     "rhomboids": 0.7,
     "lats": 0.4,
     "traps_mid": 0.203,
@@ -306,7 +326,7 @@
    "last_weight": 10,
    "default_sets": 3,
    "muscles": {
-    "delt_side": 1.0,
+    "delt_side": 1,
     "delt_front": 0.2,
     "traps_up": 0.165,
     "traps_mid": 0.09,
@@ -322,7 +342,7 @@
    "last_weight": 8,
    "default_sets": 3,
    "muscles": {
-    "delt_rear": 1.0,
+    "delt_rear": 1,
     "rotator": 0.5,
     "rhomboids": 0.4,
     "traps_up": 0.12,
@@ -340,7 +360,7 @@
    "last_weight": 16,
    "default_sets": 3,
    "muscles": {
-    "delt_front": 1.0,
+    "delt_front": 1,
     "delt_side": 0.7,
     "tri_long": 0.2,
     "tri_lat": 0.175,
@@ -360,7 +380,7 @@
    "last_weight": 19.6,
    "default_sets": 3,
    "muscles": {
-    "delt_rear": 1.0,
+    "delt_rear": 1,
     "rotator": 0.6,
     "rhomboids": 0.5,
     "traps_mid": 0.225,
@@ -377,7 +397,7 @@
    "last_weight": 7,
    "default_sets": 3,
    "muscles": {
-    "delt_rear": 1.0,
+    "delt_rear": 1,
     "rhomboids": 0.4,
     "rotator": 0.3,
     "traps_mid": 0.113,
@@ -395,7 +415,7 @@
    "last_weight": null,
    "default_sets": 3,
    "muscles": {
-    "bi_long": 1.0,
+    "bi_long": 1,
     "bi_short": 0.455,
     "brachialis": 0.364,
     "fore_flex": 0.327,
@@ -411,7 +431,7 @@
    "last_weight": 9,
    "default_sets": 3,
    "muscles": {
-    "bi_long": 1.0,
+    "bi_long": 1,
     "bi_short": 0.455,
     "brachialis": 0.364,
     "fore_flex": 0.327,
@@ -428,8 +448,8 @@
    "last_weight": null,
    "default_sets": 3,
    "muscles": {
-    "bi_long": 1.0,
-    "bi_short": 1.0,
+    "bi_long": 1,
+    "bi_short": 1,
     "fore_flex": 0.675,
     "brachialis": 0.5,
     "fore_ext": 0.45
@@ -445,7 +465,7 @@
    "last_weight": 10,
    "default_sets": 3,
    "muscles": {
-    "brachialis": 1.0,
+    "brachialis": 1,
     "fore_flex": 0.8,
     "bi_long": 0.778,
     "fore_ext": 0.533,
@@ -461,7 +481,7 @@
    "last_weight": 10,
    "default_sets": 3,
    "muscles": {
-    "bi_short": 1.0,
+    "bi_short": 1,
     "bi_long": 0.455,
     "brachialis": 0.364,
     "fore_flex": 0.273,
@@ -478,8 +498,8 @@
    "last_weight": 20,
    "default_sets": 2,
    "muscles": {
-    "bi_long": 1.0,
-    "bi_short": 1.0,
+    "bi_long": 1,
+    "bi_short": 1,
     "fore_flex": 0.675,
     "brachialis": 0.5,
     "fore_ext": 0.45
@@ -495,7 +515,7 @@
    "last_weight": 9,
    "default_sets": 3,
    "muscles": {
-    "brachialis": 1.0,
+    "brachialis": 1,
     "fore_ext": 0.978,
     "fore_flex": 0.8,
     "bi_long": 0.778,
@@ -513,7 +533,7 @@
    "last_weight": 16,
    "default_sets": 3,
    "muscles": {
-    "tri_med": 1.0,
+    "tri_med": 1,
     "delt_front": 0.972,
     "tri_lat": 0.944,
     "chest_mid": 0.875,
@@ -531,7 +551,7 @@
    "last_weight": 27.4,
    "default_sets": 3,
    "muscles": {
-    "tri_lat": 1.0,
+    "tri_lat": 1,
     "tri_long": 0.667,
     "tri_med": 0.556
    }
@@ -545,9 +565,23 @@
    "last_weight": 19.6,
    "default_sets": 3,
    "muscles": {
-    "tri_lat": 1.0,
+    "tri_lat": 1,
     "tri_long": 0.667,
     "tri_med": 0.556
+   }
+  },
+  {
+   "en": "Cross-Body Cable Triceps Extension",
+   "pt": "Tríceps Testa Cruzado na Polia (Unilateral)",
+   "raw": "Cross-Body Cable Triceps Extension",
+   "area": "Triceps",
+   "load_type": "per_side",
+   "last_weight": 10.8,
+   "default_sets": 3,
+   "muscles": {
+    "tri_long": 1.0,
+    "tri_lat": 0.7,
+    "tri_med": 0.55
    }
   },
   {
@@ -559,7 +593,7 @@
    "last_weight": 10,
    "default_sets": 3,
    "muscles": {
-    "tri_long": 1.0,
+    "tri_long": 1,
     "tri_lat": 0.56,
     "tri_med": 0.44
    }
@@ -573,7 +607,7 @@
    "last_weight": 8,
    "default_sets": 3,
    "muscles": {
-    "tri_long": 1.0,
+    "tri_long": 1,
     "tri_lat": 0.875,
     "tri_med": 0.625
    }
@@ -588,7 +622,7 @@
    "last_weight": 40,
    "default_sets": 3,
    "muscles": {
-    "erectors": 1.0,
+    "erectors": 1,
     "glute_max": 0.8,
     "ham_bf": 0.714,
     "ham_med": 0.714,
@@ -610,7 +644,7 @@
    "last_weight": null,
    "default_sets": 3,
    "muscles": {
-    "quad_rf": 1.0,
+    "quad_rf": 1,
     "quad_vl": 0.54,
     "quad_vm": 0.46,
     "abs_up": 0.3,
@@ -628,7 +662,7 @@
    "last_weight": 10,
    "default_sets": 3,
    "muscles": {
-    "glute_max": 1.0,
+    "glute_max": 1,
     "quad_vm": 0.657,
     "quad_rf": 0.588,
     "quad_vl": 0.484,
@@ -650,7 +684,7 @@
    "last_weight": 60,
    "default_sets": 3,
    "muscles": {
-    "gastroc": 1.0,
+    "gastroc": 1,
     "soleus": 0.389
    }
   },
@@ -665,7 +699,7 @@
    "last_weight": null,
    "default_sets": 3,
    "muscles": {
-    "glute_max": 1.0,
+    "glute_max": 1,
     "quad_vl": 0.471,
     "glute_med": 0.471,
     "erectors": 0.368,
@@ -687,7 +721,7 @@
    "last_weight": null,
    "default_sets": 3,
    "muscles": {
-    "glute_max": 1.0,
+    "glute_max": 1,
     "quad_vm": 0.657,
     "quad_rf": 0.588,
     "quad_vl": 0.484,
@@ -709,8 +743,8 @@
    "last_weight": 17.6,
    "default_sets": 2,
    "muscles": {
-    "ham_bf": 1.0,
-    "ham_med": 1.0,
+    "ham_bf": 1,
+    "ham_med": 1,
     "gastroc": 0.35,
     "soleus": 0.15
    }
@@ -724,7 +758,7 @@
    "last_weight": 30,
    "default_sets": 3,
    "muscles": {
-    "glute_max": 1.0,
+    "glute_max": 1,
     "ham_bf": 0.312,
     "ham_med": 0.312,
     "glute_med": 0.25,
@@ -743,8 +777,8 @@
    "last_weight": null,
    "default_sets": 1,
    "muscles": {
-    "ham_bf": 1.0,
-    "ham_med": 1.0,
+    "ham_bf": 1,
+    "ham_med": 1,
     "glute_max": 0.56,
     "erectors": 0.4,
     "gastroc": 0.28,
@@ -761,8 +795,21 @@
    "last_weight": 36,
    "default_sets": 3,
    "muscles": {
-    "fore_ext": 1.0,
+    "fore_ext": 1,
     "fore_flex": 0.818
+   }
+  },
+  {
+   "en": "Reverse Wrist Curl",
+   "pt": "Rosca Inversa de Punho",
+   "raw": "Reverse Wrist Curl",
+   "area": "Forearms",
+   "load_type": "total",
+   "last_weight": 16,
+   "default_sets": 3,
+   "muscles": {
+    "fore_ext": 1.0,
+    "fore_flex": 0.2
    }
   },
   {
@@ -775,7 +822,7 @@
    "last_weight": null,
    "default_sets": 3,
    "muscles": {
-    "obliques": 1.0,
+    "obliques": 1,
     "abs_low": 0.56,
     "abs_up": 0.24,
     "delt_front": 0.2
@@ -790,7 +837,7 @@
    "last_weight": null,
    "default_sets": 3,
    "muscles": {
-    "abs_up": 1.0,
+    "abs_up": 1,
     "obliques": 0.5,
     "abs_low": 0.429
    }
@@ -804,7 +851,7 @@
    "last_weight": null,
    "default_sets": 3,
    "muscles": {
-    "abs_low": 1.0,
+    "abs_low": 1,
     "abs_up": 0.429,
     "obliques": 0.429,
     "quad_vl": 0.114,
@@ -1342,9 +1389,6 @@
   },
   "Other": {}
  },
- "incline_machines": [
-  "Treadmill"
- ],
  "areas_pt": {
   "Chest": "Peito",
   "Back": "Costas",
